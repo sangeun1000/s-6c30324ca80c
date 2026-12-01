@@ -1,0 +1,781 @@
+[
+ {
+  "code": "TBE4",
+  "group": "프리미엄",
+  "file": "h01_TBE4.png",
+  "name_ko": "the Black",
+  "annual_fee": {
+   "domestic": "국내전용 3,000,000원 (기본연회비 1,000,000원 + 제휴연회비 2,000,000원), 가족카드 1,000,000원",
+   "overseas": "국내외겸용(Visa Infinite) 3,000,000원 (기본연회비 1,000,000원 + 제휴연회비 2,000,000원), 가족카드 1,000,000원"
+  },
+  "key_benefits": [
+   "연간 보너스: 국내 Luxury/Gourmet 50만원권 바우처 4매 제공(연 1회), 발급 첫해 누적 1,000만원 이상·2차년도 이후 전년도 6,000만원 이상",
+   "기본 혜택(택1): 전월 50만원 이상 시 M포인트 1.5% 적립 또는 대한항공 마일리지 1,000원당 1마일리지 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TBE4"
+ },
+ {
+  "code": "TPE4",
+  "group": "프리미엄",
+  "file": "h02_TPE4.png",
+  "name_ko": "the Purple",
+  "annual_fee": {
+   "domestic": "국내전용 1,000,000원 (기본연회비 300,000원 + 제휴연회비 700,000원), 가족카드 350,000원",
+   "overseas": "국내외겸용(Visa Infinite) 1,000,000원 (기본연회비 300,000원 + 제휴연회비 700,000원), 가족카드 350,000원"
+  },
+  "key_benefits": [
+   "연간 보너스: 국내 Luxury/Gourmet 10만원권 바우처 7매 제공(연 1회), 발급 첫해 누적 400만원 이상·2차년도 이후 전년도 4,000만원 이상",
+   "기본 혜택(택1): 전월 50만원 이상 시 M포인트 1.5% 적립 또는 대한항공 마일리지 1,000원당 1마일리지 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TPE4"
+ },
+ {
+  "code": "TRSTE2",
+  "group": "프리미엄",
+  "file": "h03_TRSTE2.png",
+  "name_ko": "the Red Stripe Edition2",
+  "annual_fee": {
+   "domestic": "국내전용 500,000원 (기본연회비 150,000원 + 제휴연회비 350,000원), 가족카드 150,000원",
+   "overseas": "국내외겸용(Visa Infinite) 500,000원 (기본연회비 150,000원 + 제휴연회비 350,000원), 가족카드 150,000원"
+  },
+  "key_benefits": [
+   "연간 보너스: 바우처 최대 80만 제공(M포인트 교환 또는 쇼핑·여행·호텔·골프), 발급 첫해 누적 100만원 이상·2차년도 이후 전년도 1,200만원 이상",
+   "전월 50만원 이상 시 국내외 가맹점 1.5% M포인트 또는 1,500원당 1 대한항공 마일리지 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TRSTE2"
+ },
+ {
+  "code": "TRE6",
+  "group": "프리미엄",
+  "file": "h04_TRE6.png",
+  "name_ko": "the Red",
+  "annual_fee": {
+   "domestic": "국내전용 300,000원 (기본연회비 100,000원 + 제휴연회비 200,000원), 가족카드 100,000원",
+   "overseas": "국내외겸용(Visa Signature) 300,000원 (기본연회비 100,000원 + 제휴연회비 200,000원), 가족카드 100,000원"
+  },
+  "key_benefits": [
+   "연간 보너스: 바우처 30만 제공(M포인트 교환 또는 쇼핑·여행·호텔·골프), 발급 첫해 누적 100만원 이상·2차년도 이후 전년도 1,200만원 이상",
+   "전월 50만원 이상 시 국내외 가맹점 1.5% M포인트 또는 1,500원당 1 대한항공 마일리지 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TRE6"
+ },
+ {
+  "code": "TPIE3",
+  "group": "프리미엄",
+  "file": "h05_TPIE3.png",
+  "name_ko": "the Pink Edition3",
+  "annual_fee": {
+   "domestic": "국내전용 200,000원 (기본연회비 30,000원 + 제휴연회비 170,000원), 가족카드 50,000원",
+   "overseas": "국내외겸용(Visa Signature) 200,000원 (기본연회비 30,000원 + 제휴연회비 170,000원), 가족카드 50,000원"
+  },
+  "key_benefits": [
+   "기본 혜택: 전월 50만원 이상 시 국내외 가맹점 1.5% M포인트 적립",
+   "추가 혜택: 전월 100만원 이상 시 백화점/프리미엄 아울렛·패션/뷰티·온라인몰 5% M포인트 적립(월 한도 각 5만·3만·2만 M포인트)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TPIE3"
+ },
+ {
+  "code": "TO",
+  "group": "프리미엄",
+  "file": "h06_TO.png",
+  "name_ko": "the Orange",
+  "annual_fee": {
+   "domestic": "국내전용 200,000원 (기본연회비 50,000원 + 제휴연회비 150,000원), 가족카드 50,000원",
+   "overseas": "국내외겸용(Visa Signature) 200,000원 (기본연회비 50,000원 + 제휴연회비 150,000원), 가족카드 50,000원"
+  },
+  "key_benefits": [
+   "기본 혜택: 전월 50만원 이상 시 국내외 가맹점 1% M포인트 적립",
+   "추가 혜택: 전월 100만원 이상 시 온라인몰·다이닝·웰니스·테크 10% M포인트 적립(대상 영역별 월 1만 M포인트 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TO"
+ },
+ {
+  "code": "SPM",
+  "group": "프리미엄",
+  "file": "h07_SPM.png",
+  "name_ko": "Summit",
+  "annual_fee": {
+   "domestic": "국내전용 200,000원 (기본연회비 50,000원 + 제휴연회비 150,000원), 가족카드 50,000원",
+   "overseas": "국내외겸용(Visa Signature) 200,000원 (기본연회비 50,000원 + 제휴연회비 150,000원), 가족카드 50,000원"
+  },
+  "key_benefits": [
+   "기본 혜택: 전월 50만원 이상 시 국내외 가맹점 1.5% M포인트 적립",
+   "추가 혜택: 전월 100만원 이상 시 교육·병원·여행·골프 5% M포인트 적립(월 2만 M포인트 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SPM"
+ },
+ {
+  "code": "MXBE2",
+  "group": "프리미엄",
+  "file": "h08_MXBE2.png",
+  "name_ko": "MX Black Edition2",
+  "annual_fee": {
+   "domestic": "국내전용 200,000원 (기본연회비 50,000원 + 제휴연회비 150,000원), 가족카드 50,000원",
+   "overseas": "국내외겸용(Visa Signature) 200,000원 (기본연회비 50,000원 + 제휴연회비 150,000원), 가족카드 50,000원"
+  },
+  "key_benefits": [
+   "기본 혜택: 전월 50만원 이상 시 국내외 가맹점 1% M포인트 적립",
+   "추가 혜택: 5개 영역(온라인 쇼핑·백화점·커피/베이커리·편의점·주유/대중교통) 10% 청구 할인(전월 100만원/200만원 이상 시, 영역별 월 1만원/2만원 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MXBE2"
+ },
+ {
+  "code": "ZWK",
+  "group": "범용",
+  "file": "h09_ZWK.png",
+  "name_ko": "현대카드Z everyday",
+  "annual_fee": {
+   "domestic": "20,000원",
+   "overseas": "20,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "family": "가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "일상생활 9개 영역 5% 청구 할인(이동통신 요금·대중교통·온라인몰·커피전문점·편의점·배달 앱·일반음식점·주유소·대형마트)",
+   "일반음식점·주유소·대형마트 주말 10% 청구 할인"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZWK"
+ },
+ {
+  "code": "ZWE2",
+  "group": "범용",
+  "file": "h10_ZWE2.png",
+  "name_ko": "현대카드Z work Edition2",
+  "annual_fee": {
+   "domestic": "20,000원",
+   "overseas": "20,000원 (Visa Platinum / Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "family": "가족카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "출퇴근 5개 영역 10% 청구 할인(온라인 쇼핑몰·편의점·커피전문점·대중교통·도서)",
+   "전월 이용금액 50만원/100만원 이상 시 월 6천원/1만원 한도"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZWE2"
+ },
+ {
+  "code": "ZOE2",
+  "group": "범용",
+  "file": "h11_ZOE2.png",
+  "name_ko": "현대카드Z play",
+  "annual_fee": {
+   "domestic": "20,000원",
+   "overseas": "20,000원 (Visa Platinum / Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "family": "가족카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "플레이 5개 영역 10% 청구 할인(온라인 쇼핑몰·일반음식점·영화·해외 가맹점·디지털 콘텐츠 서비스)",
+   "전월 이용금액 50만원/100만원 이상 시 월 6천원/1만원 한도"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZOE2"
+ },
+ {
+  "code": "ZRUP",
+  "group": "범용",
+  "file": "h12_ZRUP.png",
+  "name_ko": "현대카드ZERO Up (할인형)",
+  "annual_fee": {
+   "domestic": "30,000원",
+   "overseas": "30,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 20,000원)",
+   "family": "가족카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 0.8% 청구 할인(실적·할인 한도 없음)",
+   "온라인몰·대형마트·교육·주유·이동통신 요금 1.6% 청구 할인(10만원 이상 결제 시, 실적·할인 한도 없음)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZRUP"
+ },
+ {
+  "code": "ZROE3",
+  "group": "범용",
+  "file": "h13_ZROE3.png",
+  "name_ko": "현대카드ZERO Edition3 (할인형)",
+  "annual_fee": {
+   "domestic": "15,000원",
+   "overseas": "15,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "family": "가족카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 0.8% 청구 할인(할인 횟수·이용 한도 제한 없음)",
+   "긴급할인(선지급 포인트 서비스) 최대 50만"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3"
+ },
+ {
+  "code": "HCD",
+  "group": "범용",
+  "file": "h14_HCD.png",
+  "name_ko": "알파벳카드 D (D FOR DINING)",
+  "annual_fee": {
+   "domestic": "15,000원",
+   "overseas": "15,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "family": "가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "일반음식점·배달 앱 10% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 대상 영역 통합 월 1만/2만/3만 5천원 할인 한도)",
+   "커피전문점·편의점·대중교통 5% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 통합 월 5천/1만/1만 5천원 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HCD"
+ },
+ {
+  "code": "HCH",
+  "group": "범용",
+  "file": "h15_HCH.png",
+  "name_ko": "알파벳카드 H (H FOR HOME)",
+  "annual_fee": {
+   "domestic": "15,000원",
+   "overseas": "15,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "family": "가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "교육·병원 10% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 대상 영역 통합 월 1만/2만/3만 5천원 할인 한도)",
+   "이동통신 요금·아파트 관리비·도시가스 요금 정기결제 5% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 통합 월 5천/1만/1만 5천원 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HCH"
+ },
+ {
+  "code": "ALP",
+  "group": "범용",
+  "file": "h16_ALP.png",
+  "name_ko": "알파벳카드 P (P FOR PAY)",
+  "annual_fee": {
+   "domestic": "15,000원",
+   "overseas": "15,000원 (Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "family": "가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "온라인 간편결제 10% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 대상 영역 통합 월 1만/2만/3만 5천원 할인 한도)",
+   "커피전문점·편의점·대중교통 5% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 통합 월 5천/1만/1만 5천원 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ALP"
+ },
+ {
+  "code": "HCS",
+  "group": "범용",
+  "file": "h17_HCS.png",
+  "name_ko": "알파벳카드 S (S FOR SHOPPING)",
+  "annual_fee": {
+   "domestic": "15,000원",
+   "overseas": "15,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "family": "가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "온·오프라인 쇼핑 10% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 대상 영역 통합 월 1만/2만/3만 5천원 할인 한도)",
+   "커피전문점·편의점·대중교통 5% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 통합 월 5천/1만/1만 5천원 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HCS"
+ },
+ {
+  "code": "ALD",
+  "group": "범용",
+  "file": "h18_ALD.png",
+  "name_ko": "알파벳카드 D BOLD (D BOLD FOR BOLD DINING)",
+  "annual_fee": {
+   "domestic": "50,000원",
+   "overseas": "50,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 20,000원 + 제휴연회비 30,000원)",
+   "family": "가족 카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원)"
+  },
+  "key_benefits": [
+   "일반음식점·배달 앱 10% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 대상 영역 통합 월 1만/2만/3만 5천원 할인 한도)",
+   "커피전문점·편의점·대중교통 5% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 통합 월 5천/1만/1만 5천원 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ALD"
+ },
+ {
+  "code": "ALS",
+  "group": "범용",
+  "file": "h19_ALS.png",
+  "name_ko": "알파벳카드 S BOLD (S BOLD FOR BOLD SHOPPING)",
+  "annual_fee": {
+   "domestic": "50,000원",
+   "overseas": "50,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 20,000원 + 제휴연회비 30,000원)",
+   "family": "가족 카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원)"
+  },
+  "key_benefits": [
+   "온·오프라인 쇼핑 10% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 대상 영역 통합 월 1만/2만/3만 5천원 할인 한도)",
+   "커피전문점·편의점·대중교통 5% 청구 할인(전월 이용 금액 40만/80만/120만원 이상 시 통합 월 5천/1만/1만 5천원 한도)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ALS"
+ },
+ {
+  "code": "ME4",
+  "group": "범용",
+  "file": "h20_ME4.png",
+  "name_ko": "현대카드M",
+  "annual_fee": {
+   "domestic": "30,000원",
+   "overseas": "30,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 20,000원)",
+   "family": "가족카드 10,000원"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.5% M포인트 적립(전월 이용 금액 50만원 이상 시)",
+   "온라인 쇼핑몰·일반음식점·해외 가맹점 5% M포인트 적립(월 1만 M포인트 한도, 전월 이용 금액 100만원 이상 시)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ME4"
+ },
+ {
+  "code": "BTMCE",
+  "group": "범용",
+  "file": "h21_BTMCE.png",
+  "name_ko": "현대카드Summit CE",
+  "annual_fee": {
+   "domestic": "80,000원",
+   "overseas": "80,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 20,000원 + 제휴연회비 60,000원)",
+   "family": "가족카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.5% M포인트 적립(전월 이용 금액 50만원 이상 시)",
+   "교육·병원·여행·골프 5% M포인트 적립(월 1만 M포인트 한도, 전월 이용 금액 100만원 이상 시)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=BTMCE"
+ },
+ {
+  "code": "BTVV",
+  "group": "범용",
+  "file": "h22_BTVV.png",
+  "name_ko": "현대카드Boutique - Velvet",
+  "annual_fee": {
+   "domestic": "80,000원",
+   "overseas": "80,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 20,000원 + 제휴연회비 60,000원)",
+   "family": "가족카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.5% M포인트 적립(전월 이용 금액 50만원 이상 시)",
+   "온라인몰·백화점·대형마트·교육 5% M포인트 적립(월 1만 M포인트 한도, 전월 이용 금액 100만원 이상 시)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=BTVV"
+ },
+ {
+  "code": "BTST",
+  "group": "범용",
+  "file": "h23_BTST.png",
+  "name_ko": "현대카드Boutique - Satin",
+  "annual_fee": {
+   "domestic": "80,000원",
+   "overseas": "80,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 20,000원 + 제휴연회비 60,000원)",
+   "family": "가족카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.5% M포인트 적립(전월 이용 금액 50만원 이상 시)",
+   "온라인몰·드럭스토어·커피전문점·대중교통 5% M포인트 적립(월 1만 M포인트 한도, 전월 이용 금액 100만원 이상 시)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=BTST"
+ },
+ {
+  "code": "SPMMB",
+  "group": "범용",
+  "file": "h24_SPMMB.png",
+  "name_ko": "MY BUSINESS Summit",
+  "annual_fee": {
+   "domestic": "250,000원",
+   "overseas": "250,000원 (Visa Signature)",
+   "breakdown": "(기본연회비 50,000원 + 제휴연회비 200,000원)",
+   "family": "가족 카드 50,000원(기본연회비 0원 + 제휴연회비 50,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.5% M포인트 적립(전월 이용 금액 50만원 이상 시)",
+   "일상 소비·사업성 경비 영역 5% M포인트 적립(월 3만 M포인트 한도, 전월 이용 금액 100만원 이상 시)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SPMMB"
+ },
+ {
+  "code": "MMBRT",
+  "group": "범용",
+  "file": "h25_MMBRT.png",
+  "name_ko": "MY BUSINESS M Retail",
+  "annual_fee": {
+   "domestic": "50,000원",
+   "overseas": "50,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 40,000원)",
+   "family": "가족카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.5% M포인트 적립(전월 이용 금액 50만원 이상 시)",
+   "사업성 경비 영역 5% M포인트 적립(월 2만 M포인트 한도, 전월 이용 금액 100만원 이상 시)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MMBRT"
+ },
+ {
+  "code": "MBMZRUP",
+  "group": "범용",
+  "file": "h26_MBMZRUP.png",
+  "name_ko": "MY BUSINESS ZERO Up (포인트형)",
+  "annual_fee": {
+   "domestic": "40,000원",
+   "overseas": "40,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 30,000원)",
+   "family": "가족카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.2% M포인트 적립(실적·적립 한도 없음)",
+   "온라인몰·대형마트·교육·주유·이동통신 요금·운영 경비 2.4% M포인트 적립(10만원 이상 결제 시, 실적·적립 한도 없음)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MBMZRUP"
+ },
+ {
+  "code": "MBZRUP",
+  "group": "범용",
+  "file": "h27_MBZRUP.png",
+  "name_ko": "MY BUSINESS ZERO Up (할인형)",
+  "annual_fee": {
+   "domestic": "40,000원",
+   "overseas": "40,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 30,000원)",
+   "family": "가족카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 0.8% 청구 할인(실적·할인 한도 없음)",
+   "온라인몰·대형마트·교육·주유·이동통신 요금·운영 경비 1.6% 청구 할인(10만원 이상 결제 시, 실적·할인 한도 없음)"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MBZRUP"
+ },
+ {
+  "code": "MBZRO",
+  "group": "범용",
+  "file": "h28_MBZRO.png",
+  "name_ko": "MY BUSINESS ZERO Edition3 (할인형)",
+  "annual_fee": {
+   "domestic": "20,000원",
+   "overseas": "20,000원 (Visa Platinum/Amex Platinum)",
+   "breakdown": "(기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "family": "가족카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 0.8% 청구 할인(할인 횟수·이용 한도 제한 없음)",
+   "긴급할인(선지급 포인트 서비스) 최대 50만"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MBZRO"
+ },
+ {
+  "code": "NXMSS",
+  "group": "제휴",
+  "file": "h29_NXMSS.png",
+  "name_ko": "메이플스토리 현대카드 Plus",
+  "annual_fee": {
+   "domestic": "국내전용 80,000원 (기본연회비 10,000원 + 제휴연회비 70,000원) 가족카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원)",
+   "overseas": "국내외겸용(Mastercard Platinum/Amex Platinum) 80,000원 (기본연회비 10,000원 + 제휴연회비 70,000원)",
+   "raw": "국내외겸용(Mastercard Platinum/Amex Platinum) 80,000원 (기본연회비 10,000원 + 제휴연회비 70,000원) 가족카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원) 국내전용 80,000원 (기본연회비 10,000원 + 제휴연회비 70,000원) 가족카드 20,000원(기본연회비 0원 + 제휴연회비 20,000원)"
+  },
+  "key_benefits": [
+   "넥슨캐시 충전 금액 7% 적립",
+   "국내외 가맹점 1.2% 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NXMSS"
+ },
+ {
+  "code": "HGE2P",
+  "group": "제휴",
+  "file": "h30_HGE2P.png",
+  "name_ko": "제네시스 현대카드 the Honors",
+  "annual_fee": {
+   "domestic": "국내전용 800,000원 (기본연회비 200,000원 + 제휴연회비 600,000원)",
+   "overseas": "국내외겸용(Visa Infinite) 800,000원 (기본연회비 200,000원 + 제휴연회비 600,000원)",
+   "raw": "국내외겸용(Visa Infinite) 800,000원 (기본연회비 200,000원 + 제휴연회비 600,000원) 국내전용 800,000원 (기본연회비 200,000원 + 제휴연회비 600,000원)"
+  },
+  "key_benefits": [
+   "Mobility·Life·Travel 영역 5% 또는 20% 블루멤버스 포인트 적립",
+   "연간 70만 바우처 제공"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HGE2P"
+ },
+ {
+  "code": "KALE2T2",
+  "group": "제휴",
+  "file": "h31_KALE2T2.png",
+  "name_ko": "대한항공카드 120",
+  "annual_fee": {
+   "domestic": "국내전용 120,000원 (기본연회비 30,000원 + 제휴연회비 90,000원) 가족카드 30,000원(기본연회비 0원 + 제휴연회비 30,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 120,000원 (기본연회비 30,000원 + 제휴연회비 90,000원)",
+   "raw": "국내외겸용(Visa Platinum) 120,000원 (기본연회비 30,000원 + 제휴연회비 90,000원) 가족카드 30,000원(기본연회비 0원 + 제휴연회비 30,000원) 국내전용 120,000원 (기본연회비 30,000원 + 제휴연회비 90,000원) 가족카드 30,000원(기본연회비 0원 + 제휴연회비 30,000원)"
+  },
+  "key_benefits": [
+   "연간 보너스 6천 마일리지",
+   "1천원당 최대 2 마일리지 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=KALE2T2"
+ },
+ {
+  "code": "CSTMBE2",
+  "group": "제휴",
+  "file": "h32_CSTMBE2.png",
+  "name_ko": "코스트코 리워드 비즈니스 현대카드 Edition2",
+  "annual_fee": {
+   "domestic": "국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "raw": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원) 국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "코스트코에서 최대 3% 적립",
+   "그 외 국내외 가맹점 1% 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=CSTMBE2"
+ },
+ {
+  "code": "EMTE3S",
+  "group": "제휴",
+  "file": "h33_EMTE3S.png",
+  "name_ko": "이마트 e카드 Plus",
+  "annual_fee": {
+   "domestic": "국내전용 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원) 가족 카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원)",
+   "raw": "국내외겸용(Visa Platinum) 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원) 가족 카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원) 국내전용 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원) 가족 카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)"
+  },
+  "key_benefits": [
+   "전월 이용 금액 50만원 이상 시",
+   "이마트 7대 가맹점 5% 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=EMTE3S"
+ },
+ {
+  "code": "ZKFE2",
+  "group": "제휴",
+  "file": "h34_ZKFE2.png",
+  "name_ko": "케이뱅크-현대카드Z family Edition2",
+  "annual_fee": {
+   "domestic": "국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum/Amex Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "raw": "국내외겸용(Visa Platinum/Amex Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원) 국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "가족소비 영역 10% 청구 할인",
+   "①온라인몰 ②병원·약국"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZKFE2"
+ },
+ {
+  "code": "TRSCSTE2",
+  "group": "제휴",
+  "file": "h35_TRSCSTE2.png",
+  "name_ko": "SC제일은행-the Red Stripe Edition2",
+  "annual_fee": {
+   "domestic": "국내전용 500,000원 (기본연회비 150,000원 + 제휴연회비 350,000원) 가족카드 150,000원(기본연회비 0원 + 제휴연회비 150,000원)",
+   "overseas": "국내외겸용(Visa Infinite) 500,000원 (기본연회비 150,000원 + 제휴연회비 350,000원)",
+   "raw": "국내외겸용(Visa Infinite) 500,000원 (기본연회비 150,000원 + 제휴연회비 350,000원) 가족카드 150,000원(기본연회비 0원 + 제휴연회비 150,000원) 국내전용 500,000원 (기본연회비 150,000원 + 제휴연회비 350,000원) 가족카드 150,000원(기본연회비 0원 + 제휴연회비 150,000원)"
+  },
+  "key_benefits": [
+   "연간 최대 80만 바우처 제공",
+   "M포인트 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TRSCSTE2"
+ },
+ {
+  "code": "MZROSCE3",
+  "group": "제휴",
+  "file": "h36_MZROSCE3.png",
+  "name_ko": "SC제일은행-현대카드 ZERO Edition3(포인트형)",
+  "annual_fee": {
+   "domestic": "국내전용 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원) 가족카드 5,000원 (기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "raw": "국내외겸용(Visa Platinum) 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원) 국내전용 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원) 가족카드 5,000원 (기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "국내외 가맹점 1.2% M포인트 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MZROSCE3"
+ },
+ {
+  "code": "MCSC",
+  "group": "제휴",
+  "file": "h37_MCSC.png",
+  "name_ko": "SC제일은행-현대카드M CHECK",
+  "annual_fee": {
+   "domestic": "국내전용 연회비 없음",
+   "overseas": "국내외겸용(Visa) 연회비 없음",
+   "raw": "국내외겸용(Visa) 연회비 없음 국내전용 연회비 없음"
+  },
+  "key_benefits": [
+   "계좌 잔액 내에서 결제 가능",
+   "월 100만원 미만 이용 시 0.5% M포인트 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MCSC"
+ },
+ {
+  "code": "PHHC",
+  "group": "제휴",
+  "file": "h38_PHHC.png",
+  "name_ko": "국민행복 현대카드",
+  "annual_fee": {
+   "domestic": "국내전용 연회비 없음",
+   "overseas": "국내외겸용(Visa) 연회비 없음",
+   "raw": "국내외겸용(Visa) 연회비 없음 국내전용 연회비 없음"
+  },
+  "key_benefits": [
+   "국내외 가맹점 0.5% M포인트 적립",
+   "의료, 온라인몰, 교육, 통신 요금, 렌탈 요금, 코스트코 5% M포인트 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=PHHC"
+ },
+ {
+  "code": "SLMB",
+  "group": "제휴",
+  "file": "h39_SLMB.png",
+  "name_ko": "현대 소상공인 특례 햇살론카드",
+  "annual_fee": {
+   "domestic": "국내전용 10,000원 (기본연회비 10,000원 + 제휴연회비 0원)",
+   "overseas": "공식 페이지 미표기(국내전용만 표기)",
+   "raw": "국내전용 10,000원 (기본연회비 10,000원 + 제휴연회비 0원)"
+  },
+  "key_benefits": [
+   "국내 가맹점 0.7% 할인",
+   "사업성 경비 영역 1.5% 할인"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SLMB"
+ },
+ {
+  "code": "CMSC",
+  "group": "제휴",
+  "file": "h40_CMSC.png",
+  "name_ko": "현대카드M CHECK-경차전용카드(유류세 환급)",
+  "annual_fee": {
+   "domestic": "국내전용 연회비 없음",
+   "overseas": "공식 페이지 미표기(국내전용만 표기)",
+   "raw": "국내전용 연회비 없음"
+  },
+  "key_benefits": [
+   "최대 1% M포인트 적립",
+   "경차 유류세 환급 지원"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=CMSC"
+ },
+ {
+  "code": "NVE3",
+  "group": "제휴",
+  "file": "h41_NVE3.png",
+  "name_ko": "네이버 현대카드 Edition3",
+  "annual_fee": {
+   "domestic": "국내전용 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum/Amex Platinum) 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원)",
+   "raw": "국내외겸용(Visa Platinum/Amex Platinum) 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원) 국내전용 15,000원 (기본연회비 10,000원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "네이버 최대 5% 적립",
+   "그 외 국내외 가맹점 0.5% 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NVE3"
+ },
+ {
+  "code": "NOLHC",
+  "group": "제휴",
+  "file": "h42_NOLHC.png",
+  "name_ko": "NOL 카드",
+  "annual_fee": {
+   "domestic": "국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum/Amex Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "raw": "국내외겸용(Visa Platinum/Amex Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원) 국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "NOL·NOL 인터파크(NOL 인터파크투어/NOL 티켓)·",
+   "트리플 10% 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC"
+ },
+ {
+  "code": "CSCHC",
+  "group": "제휴",
+  "file": "h43_CSCHC.png",
+  "name_ko": "세스코 현대카드",
+  "annual_fee": {
+   "domestic": "국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "raw": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원) 국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "세스코 정기결제",
+   "최대 2만원 청구 할인"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=CSCHC"
+ },
+ {
+  "code": "NXTRHC",
+  "group": "제휴",
+  "file": "h44_NXTRHC.png",
+  "name_ko": "넥센타이어 현대카드",
+  "annual_fee": {
+   "domestic": "국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "raw": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원) 국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "렌탈/구독료 정기결제",
+   "최대 1만 6천원 청구 할인"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NXTRHC"
+ },
+ {
+  "code": "LGEHC",
+  "group": "제휴",
+  "file": "h45_LGEHC.png",
+  "name_ko": "LG전자 현대카드",
+  "annual_fee": {
+   "domestic": "국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "raw": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원) 국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "렌탈/구독료 정기결제",
+   "최대 1만 6천원 청구 할인"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=LGEHC"
+ },
+ {
+  "code": "CHHHC",
+  "group": "제휴",
+  "file": "h46_CHHHC.png",
+  "name_ko": "청호나이스 현대카드",
+  "annual_fee": {
+   "domestic": "국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원)",
+   "raw": "국내외겸용(Visa Platinum) 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원) 국내전용 20,000원 (기본연회비 10,000원 + 제휴연회비 10,000원) 가족 카드 5,000원(기본연회비 0원 + 제휴연회비 5,000원)"
+  },
+  "key_benefits": [
+   "렌탈/구독료 정기결제",
+   "최대 1만 6천원 청구 할인"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=CHHHC"
+ },
+ {
+  "code": "YSHC",
+  "group": "제휴",
+  "file": "h47_YSHC.png",
+  "name_ko": "예스24 현대카드",
+  "annual_fee": {
+   "domestic": "국내전용 10,000원 (기본연회비 10,000원 + 제휴연회비 0원)",
+   "overseas": "국내외겸용(Visa) 10,000원 (기본연회비 10,000원 + 제휴연회비 0원)",
+   "raw": "국내전용 10,000원 (기본연회비 10,000원 + 제휴연회비 0원) 국내외겸용(Visa) 10,000원 (기본연회비 10,000원 + 제휴연회비 0원)"
+  },
+  "key_benefits": [
+   "YES24 최대 3% 적립",
+   "그 외 가맹점 1% 적립"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=YSHC"
+ },
+ {
+  "code": "MHMFI",
+  "group": "제휴",
+  "file": "h48_MHMFI.png",
+  "name_ko": "현대해상 현대카드",
+  "annual_fee": {
+   "domestic": "국내전용 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원) 가족 카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)",
+   "overseas": "국내외겸용(Visa Platinum) 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원)",
+   "raw": "국내외겸용(Visa Platinum) 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원) 가족 카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원) 국내전용 30,000원 (기본연회비 10,000원 + 제휴연회비 20,000원) 가족 카드 10,000원(기본연회비 0원 + 제휴연회비 10,000원)"
+  },
+  "key_benefits": [
+   "전월 이용 금액 50만/100만원 이상 시",
+   "국내외 가맹점 최대 1만 7천원 청구 할인"
+  ],
+  "detail_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MHMFI"
+ }
+]

@@ -1,0 +1,21 @@
+.hc-concert{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;font-family:"YouandiNewKrText",-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;color:#fff;cursor:default}
+.hc-concert video{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);object-fit:cover;transform:translate(-50%,-50%) scale(1.04);opacity:0;transition:transform .6s ease-out,opacity .6s ease-out;background:#000}
+.hc-concert.on video{transform:translate(-50%,-50%) scale(1);opacity:1}
+.hc-concert .hc-cap{position:absolute;left:24px;bottom:100px;font-size:11px;letter-spacing:-.01em;opacity:1;transition:opacity .5s}
+.hc-concert .hc-cap.off{opacity:0}
+.hc-concert .hc-x{position:absolute;right:20px;top:18px;width:36px;height:36px;border:0;background:none;color:#fff;font-family:inherit;font-weight:300;font-size:26px;line-height:36px;cursor:pointer;opacity:0;transition:opacity .3s;pointer-events:none}
+.hc-concert.ui .hc-x{opacity:1;pointer-events:auto}
+.hc-concert .hc-snd{position:absolute;right:22px;bottom:100px;width:22px;height:22px;opacity:.8;cursor:pointer;background:none;border:0;padding:0;display:none}
+.hc-concert .hc-snd.show{display:block}
+.hc-concert .hc-yrs{position:absolute;left:0;right:0;bottom:88px;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:rgba(0,0,0,.55);font-size:11px;letter-spacing:-.01em;opacity:0;transition:opacity .3s;pointer-events:none}
+.hc-concert .hc-yrs.show{opacity:1}
+.hc-concert .hc-yrs span{opacity:.4}
+.hc-concert .hc-yrs span.cur{opacity:1;font-weight:700}
+
+.hc-concert .hc-logo{position:absolute;left:24px;top:24px;height:24px;width:auto;z-index:4;-webkit-user-drag:none;pointer-events:none}
+.hc-concert .hc-intro{position:absolute;inset:0;z-index:3;overflow:hidden;cursor:pointer}
+.hc-concert .hc-isvg{position:absolute;inset:0;display:block}
+.hc-concert .hc-isvg text{font-family:"YouandiNewKrTitle",-apple-system,"Apple SD Gothic Neo",sans-serif;font-weight:700;letter-spacing:-.04em}
+.hc-concert .hc-ilb{position:absolute;left:0;right:0;bottom:calc(88px + 4vh);text-align:center;font-size:11px;letter-spacing:-.01em;color:#fff;font-weight:500}
+.hc-concert .hc-bm{position:absolute;left:50%;top:50%;width:140vmax;height:1px;background:#fff;transform-origin:50% 50%;opacity:0}
+.hc-concert.intro-on video{transition:none}

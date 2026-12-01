@@ -1,0 +1,24 @@
+.mlib{position:fixed;inset:0;z-index:2147483000;background:#2a2622;color:#fff;overflow:hidden;
+  font-family:"YouandiNewKrText","Apple SD Gothic Neo",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;touch-action:none;opacity:0;transition:opacity .35s}
+.mlib.on{opacity:1}
+.mlib *{box-sizing:border-box}
+.mlib button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mlib-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mlib-brand{position:absolute;left:24px;top:24px}
+.mlib-brand img{display:block;height:24px;width:auto;-webkit-user-drag:none}
+.mlib-label{font-family:"YouandiNewKrTitle","Apple SD Gothic Neo",sans-serif;font-weight:700}
+.mlib-label{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-size:11px;letter-spacing:-.01em;white-space:nowrap}
+.mlib-tools{position:absolute;right:24px;top:16px;display:flex;align-items:center;gap:6px}
+.mlib-tools button{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.mlib-snd{display:none!important}
+.mlib.muted .mlib-snd{display:flex!important}
+.mlib-info{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:min(560px,86vw);text-align:center;transition:opacity .2s;pointer-events:none}
+.mlib-info.mv{opacity:0}
+.mlib-line{font-size:13px;letter-spacing:.02em;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlib-gd{margin-top:6px;font-size:9px;letter-spacing:-.01em;color:rgba(255,255,255,.6)}
+.mlib-bar{margin:12px auto 0;width:min(120px,40vw);height:1px;background:rgba(255,255,255,.3)}
+.mlib-bar i{display:block;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.mlib-nums{position:absolute;left:0;right:0;bottom:104px;display:flex;justify-content:center;gap:clamp(6px,1.2vw,16px)}
+.mlib-nums button{font-size:12px;color:rgba(255,255,255,.5);font-weight:400;min-width:20px;padding:6px 0;letter-spacing:-.01em}
+.mlib-nums button.on{color:#fff;font-weight:700}

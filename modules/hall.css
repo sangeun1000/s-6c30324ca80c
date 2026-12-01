@@ -1,0 +1,75 @@
+.hl{position:fixed;inset:0;z-index:2147483000;background:#e9e9e9;color:#111;overflow:hidden;
+  font-family:"YouandiNewKrText","Apple SD Gothic Neo",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;touch-action:none;opacity:0;transition:opacity .35s}
+.hl.on{opacity:1}
+.hl *{box-sizing:border-box}
+.hl button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hl.lock{pointer-events:none}
+.hl-v{position:absolute;inset:0;overflow:hidden;display:none;will-change:transform,opacity;cursor:grab}
+.hl-v.ndom{pointer-events:none}
+.hl.drag .hl-v{cursor:grabbing}
+.hl-v.show{display:block}
+.hl-par{position:absolute;inset:0;will-change:transform}
+.hl-plate{position:absolute;left:0;top:0;width:2720px;height:1536px;transform-origin:0 0;will-change:transform;cursor:grab}
+.hl.drag .hl-plate,.hl.drag .hl-v0{cursor:grabbing}
+.hl-plate>img.bgp{position:absolute;left:0;top:0;width:2720px;height:1536px;display:block;pointer-events:none;-webkit-user-drag:none}
+/* 카드 */
+.hl-c{position:absolute;cursor:pointer;transition:transform .18s ease-out;z-index:1}
+.hl-c:hover{transform:scale(1.05);z-index:3}
+.hl-c img{display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none;
+  filter:drop-shadow(calc(1.6*var(--u,1px)) calc(2.2*var(--u,1px)) calc(2.6*var(--u,1px)) rgba(0,0,0,.11))}
+.hl-c.in{animation:hlfi .28s ease-out}
+@keyframes hlfi{from{opacity:0}to{opacity:1}}
+.hl-n{position:absolute;pointer-events:auto;cursor:pointer}
+.hl-3d{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.hl-3d img.f{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transform:translateZ(var(--t2));backface-visibility:hidden}
+.hl-3d .bk{position:absolute;inset:0;transform:translateZ(calc(var(--t2)*-1)) rotateY(180deg);backface-visibility:hidden;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+.hl-3d .sl,.hl-3d .sr{position:absolute;top:0;height:100%;width:var(--tw);background:var(--ec,#bbb);backface-visibility:visible;pointer-events:none}
+.hl-3d .sl{left:calc(var(--tw)/-2);transform:rotateY(90deg)}
+.hl-3d .sr{right:calc(var(--tw)/-2);transform:rotateY(90deg)}
+.hl-glare{position:absolute;overflow:hidden;pointer-events:none}
+.hl-glare i{position:absolute;left:40%;top:-20%;width:calc(26*var(--u,1px));height:150%;background:rgba(255,255,255,.13);transform:rotate(18deg)}
+/* 라벨·페이저 (판 좌표계, --u = 화면 1px) */
+.hl-lab{position:absolute;display:flex;align-items:center;height:calc(24*var(--u,1px));padding:0 calc(10*var(--u,1px));background:#111;color:#fff;font-size:calc(11*var(--u,1px));font-weight:700;letter-spacing:.01em;white-space:nowrap;border-radius:calc(2*var(--u,1px));pointer-events:none}
+/* 디버그 */
+.hl-dbg{position:absolute;pointer-events:none;border:calc(2*var(--u,1px)) solid rgba(255,0,0,.9);font-size:calc(11*var(--u,1px));color:red;padding:2px}
+.hl-dbg.g{border-color:#00b400;color:#00b400}
+/* UI */
+.hl-cap{position:absolute;left:24px;bottom:148px;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s}
+.hl-cap.on{opacity:1}
+.hl-cap b{display:block;font-family:"YouandiNewKrTitle","Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:15px}
+.hl-cap span{display:block;margin-top:3px;font-size:10px;letter-spacing:.02em;color:rgba(0,0,0,.5)}
+.hl-scrim{position:absolute;inset:0;z-index:7;background:rgba(233,233,233,.72);opacity:0;pointer-events:none;transition:opacity .35s}
+.hl.sel .hl-scrim{opacity:1;pointer-events:auto}
+.hl-sl{position:absolute;inset:0;z-index:2147483000;pointer-events:none}
+.hl-sc{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;cursor:pointer;will-change:transform}
+.hl-sc .hl-3d{pointer-events:none}
+/* 설명 패널 */
+.hl-info{position:absolute;z-index:2147483001;background:#111;color:#fff;padding:28px 28px 26px;overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s;-webkit-user-select:text;user-select:text;touch-action:pan-y}
+.hl-info.on{opacity:1;pointer-events:auto;transform:none}
+.hl-info .ix{position:absolute;right:14px;top:14px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#fff}
+.hl-info .g{font-size:11px;letter-spacing:.02em;color:rgba(255,255,255,.55);font-weight:500}
+.hl-info h2{margin:10px 40px 0 0;font-family:"YouandiNewKrTitle","Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.01em}
+.hl-info .sb{margin-top:6px;font-size:14px;color:rgba(255,255,255,.65)}
+.hl-info section{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.hl-info h3{margin:0;font-size:11px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.55)}
+.hl-info p{margin:7px 0 0;font-size:14px;line-height:1.55;color:#fff;white-space:pre-line}
+.hl-info p.src{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.02em}
+.hl-info .go{margin-top:24px;display:inline-flex;align-items:center;height:44px;padding:0 22px;background:#fff;color:#111!important;font-size:13px;font-weight:500;letter-spacing:.02em;border-radius:var(--br,1.7px);text-decoration:none}
+.hl-info .ds{margin-top:18px;display:flex;gap:6px}
+.hl-info .ds button{height:32px;padding:0 14px;border:1px solid rgba(255,255,255,.35);font-size:12px;border-radius:var(--br2,1.2px);color:rgba(255,255,255,.75)}
+.hl-info .ds button.on{background:#fff;color:#111;border-color:#fff}
+.hl-info .tip{margin-top:10px;font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.02em}
+@media(max-width:760px){.hl-info{padding:22px 22px 20px}}
+
+.hl-hint{position:absolute;left:0;right:0;bottom:124px;text-align:center;z-index:5;pointer-events:none;font-size:12px;font-weight:500;letter-spacing:0;color:rgba(0,0,0,.6);transition:opacity .5s}
+.hl-hint.off{opacity:0}
+.hl.sel .hl-hint{opacity:0}
+.hl-ind{position:absolute;left:0;right:0;bottom:100px;z-index:5;display:flex;justify-content:center;gap:18px;pointer-events:none;font-size:11px;font-weight:400;letter-spacing:0;color:rgba(0,0,0,.4)}
+.hl-ind span{display:flex;align-items:center}
+.hl-ind span::before{content:"";width:5px;height:5px;margin-right:6px;background:transparent}
+.hl-ind span.on{color:#111;font-weight:700}
+.hl-ind span.on::before{background:#00FF00}
+.hl-pcap{position:absolute;text-align:center;color:#111;pointer-events:none}
+.hl-pcap b{display:block;font-family:"YouandiNewKrTitle","Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.01em}
+.hl-pcap span{display:block;margin-top:10px;font-family:"YouandiNewKrText","Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-.01em}

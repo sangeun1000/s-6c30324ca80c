@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HYUNDAI CARD SPACE</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="modules/fonts.css">
+<style>
+:root{--fg:#e9e9e7;--fg2:rgba(233,233,231,.5);--bg:rgba(8,8,8,.74);--line:rgba(233,233,231,.2);--hit:#e9e9e7;--hitfg:#050505;--key:#1E4BFF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#050505;color:var(--fg);font-family:"YouandiNewKrText",-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+#ui button,#ui label,#ui .panel,#ui a{pointer-events:auto}
+#brand{position:absolute;left:24px;top:24px}
+#brand img{display:block;height:24px;width:auto;user-select:none;-webkit-user-drag:none}
+#chip{display:none!important}
+#hubTitle{font-family:"YouandiNewKrTitle",sans-serif;position:absolute;left:0;right:0;top:64px;text-align:center;font-weight:700;font-size:clamp(30px,5.6vw,84px);letter-spacing:-.01em;line-height:1;transition:opacity .5s}
+#hubTitle small{display:block;margin-top:16px;font-size:10px;font-weight:500;letter-spacing:-.01em;color:var(--fg2)}
+#hint{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:10px;color:var(--fg2);letter-spacing:-.01em}
+.act{position:absolute;right:20px;bottom:130px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.act button,.act label{border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;padding:10px 18px;border-radius:2px;cursor:pointer;}
+.act button.pri{background:var(--hit);color:var(--hitfg);border-color:var(--hit)}
+#snd{position:absolute;right:16px;bottom:16px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);cursor:pointer}
+#brand,#chip,#hint{transition:opacity .5s}
+body.cflow #chip,body.cflow #hint{opacity:0;pointer-events:none}
+.hide{display:none!important}
+#side{position:absolute;left:0;top:0;width:340px;max-height:calc(100vh - 150px);overflow:auto;padding:22px;background:var(--bg);border:1px solid var(--line);border-radius:2px;opacity:0;transform:translateX(16px);transition:opacity .4s,transform .4s;pointer-events:none;display:flex;flex-direction:column;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#side:not(.on){pointer-events:none!important}
+#side .grp{font-size:10px;letter-spacing:-.01em;font-weight:700;color:var(--fg2)}
+#side .nm{margin:8px 0 14px;font-family:"YouandiNewKrTitle",sans-serif;font-size:30px;font-weight:700;line-height:1.12;letter-spacing:.01em}
+#side .grp{padding-right:36px}
+#side .bn.lead{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:12px}
+#side .x{position:absolute;right:12px;top:12px;width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--fg);cursor:pointer}
+#side .dsg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+#side .dsg button{font:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;padding:8px 12px;border:1px solid var(--hit);background:var(--hit);color:var(--hitfg);cursor:pointer;border-radius:2px}
+#side .dsg button.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+#side .bn{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--fg)}
+#side .fee{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--fg2)}
+#side .src{margin:12px 0 0;font-size:10px;color:var(--fg2)}
+#side .cta{margin-top:auto;padding-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+#side .cta button{font:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;padding:12px 18px;border:1px solid var(--hit);background:var(--hit);color:var(--hitfg);cursor:pointer}
+#side .cta button.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+body.light{--fg:#111;--fg2:rgba(17,17,17,.55);--bg:rgba(255,255,255,.86);--line:rgba(17,17,17,.2);--hit:#111;--hitfg:#fff}
+body.light #grain{opacity:.025}
+body[data-ovl=main].ovl #ui{z-index:2147483100}
+body[data-ovl=main].ovl #ui>*:not(#brand){display:none!important}
+body[data-ovl=main].ovl #brandLogo{content:url(assets/brand/hc_lockup_black.svg)}
+body.light:not(.ovl) #brandLogo{content:url(assets/brand/hc_lockup_black.svg)}
+.mbox{--line:rgba(233,233,231,.2)}
+#side.on{opacity:1;transform:none}
+#side small{font-size:10px;letter-spacing:-.01em;font-weight:700;color:var(--fg2)}
+#side h2{margin:6px 0 4px;font-size:28px;font-weight:700;letter-spacing:.02em}
+#side p{margin:0;font-size:13px;line-height:1.55;color:var(--fg2)}
+#side ul{list-style:none;margin:14px 0 0;padding:0}
+#side li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:12px}
+#side li i{width:34px;height:34px;background:var(--line);flex:none}
+#side li b{display:block;font-size:12px;letter-spacing:-.01em}
+#side li span{color:var(--fg2);font-size:11px}
+#veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(5,5,5,.9);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#0b0b0b;color:#e9e9e7;border:1px solid var(--line);border-radius:2px;max-width:min(920px,100%);max-height:100%;overflow:auto;display:flex;gap:22px;padding:22px;flex-wrap:wrap;justify-content:center}
+.mbox .l{flex:1 1 300px;display:flex;align-items:center;justify-content:center;min-width:240px}
+.mbox .l img,.mbox .l canvas{max-width:100%;max-height:68vh;display:block;touch-action:none}
+.mbox .r{flex:1 1 220px;max-width:300px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mbox small{font-size:9px;letter-spacing:-.01em;font-weight:700;color:#888}
+.mbox h2{margin:0;font-size:30px;font-weight:700}
+.mbox p{margin:0;font-size:13px;line-height:1.6;color:#aaa}
+.mbox button{border:0;background:#e9e9e7;color:#050505;font:inherit;font-weight:700;font-size:12px;letter-spacing:-.01em;padding:12px 18px;border-radius:2px;cursor:pointer}
+.mbox button.ghost{background:transparent;color:#e9e9e7;border:1px solid #555}
+#boot{position:fixed;inset:0;z-index:30;background:#050505;color:#e9e9e7;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:-.01em;font-size:13px;transition:opacity .7s}
+#musTop{position:absolute;left:50%;top:18px;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;background:var(--bg);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:-.01em;color:var(--fg);opacity:0;transition:opacity .4s;pointer-events:none}
+#mus{position:absolute;left:0;right:0;margin:0 auto;bottom:122px;width:min(380px,calc(100vw - 24px));padding:14px 18px 12px;text-align:center;background:var(--bg);border:1px solid var(--line);opacity:0;transition:opacity .4s;pointer-events:none}
+#musTop.on,#mus.on{opacity:1}
+#mus .g{font-size:10px;font-weight:700;letter-spacing:-.01em;color:var(--fg2)}
+#mus h3{margin:6px 0 4px;font-size:20px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+#mus .a{font-size:12px;color:var(--fg2);line-height:1.4}
+#mus .bar{height:2px;margin:12px 0 8px;background:var(--line);position:relative}
+#mus .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--key)}
+#mus .n{font-size:11px;font-weight:700;letter-spacing:-.01em;color:var(--fg2)}
+#mus .n b{color:var(--fg)}
+#musGo{display:block;margin:12px auto 0;border:0;background:var(--hit);color:var(--hitfg);font:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;padding:11px 22px;cursor:pointer}
+#grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background-size:160px 160px}
+#introFx{position:fixed;inset:0;width:100%;height:100%;z-index:40;display:none;cursor:pointer}
+#skip{position:fixed;right:20px;top:18px;z-index:45;display:none;border:1px solid rgba(233,233,231,.4);background:transparent;color:#e9e9e7;font:inherit;font-size:10px;font-weight:700;letter-spacing:-.01em;padding:7px 14px;cursor:pointer}
+#skip:hover{background:#e9e9e7;color:#050505}
+body.introing #ui{opacity:0}
+body.introing #ui *{pointer-events:none!important}
+#ui{transition:opacity .7s}
+#cineL{position:fixed;inset:0;z-index:4;background:#000;overflow:hidden;opacity:0;transition:opacity .5s}
+#cineL.on{opacity:1}
+#cineStage{position:absolute;inset:0;will-change:transform}
+#cineBox{position:absolute;overflow:hidden}
+#cineBox img,#cineBox video{position:absolute;display:block}
+#cineBox img{left:0;top:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+#cineBox .c2,#cineBox .c1{opacity:0}
+#cineBox canvas.cmask{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+#cineBox video{object-fit:cover;opacity:0;background:#000}
+#cineBox .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#cineSnd{position:absolute;right:16px;bottom:16px;width:34px;height:34px;display:none;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);cursor:pointer;z-index:2}
+#cineSnd.show{display:flex}
+body.ovl #hubTitle,body.ovl #hint{opacity:0!important}
+#cHud{position:absolute;left:20px;bottom:20px;font-size:9px;font-weight:700;letter-spacing:-.01em;color:var(--fg2);opacity:0;transition:opacity .4s;pointer-events:none}
+#cHud.on{opacity:1}
+@media(max-width:640px){#musTop{font-size:10px;letter-spacing:-.01em;top:58px}#mus{bottom:108px}#brand{left:16px;top:16px}#chip{right:12px;top:12px;font-size:11px}#hint{font-size:11px;bottom:14px}.act{right:12px;bottom:118px}#side{top:56px;right:12px}}
+/* ===== 웨이파인딩 바(공간 이동) ===== */
+#menu{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483600;display:flex;align-items:flex-end;gap:2px;height:76px;font-family:"YouandiNewKrText",-apple-system,"Apple SD Gothic Neo",sans-serif;transition:opacity .4s}
+body.introing #menu,body:has(#boot) #menu{opacity:0;pointer-events:none}
+#menu .w{--k:#fff;--s:#fff;--kf:#111;--sf:#111;position:relative;flex:1 1 0;min-width:0;height:64px;padding:0 14px 0 14px;border:0;margin:0;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--s);color:var(--sf);border-radius:2.5px;font:inherit;transition:background-color .15s,color .15s,height .15s;overflow:hidden;box-shadow:none}
+#menu .w[data-room=main]{--k:#00FF00;--s:#CCFFCC;--kf:#000;--sf:#000}
+#menu .w[data-room=cinema]{--k:#000000;--s:#DCDCDC;--kf:#fff;--sf:#000}
+#menu .w[data-room=music]{--k:#0000FF;--s:#D0D3FF;--kf:#fff;--sf:#000}
+#menu .w[data-room=concert]{--k:#FF0066;--s:#FFC7DC;--kf:#fff;--sf:#000}
+#menu .w.hubc,#hubTitle{display:none!important}
+#menu .w.hubc{flex:0 0 96px;--k:#fff;--s:#fff;--kf:#111;--sf:#111}
+#menu .w.intro{flex:0 0 72px;height:64px;background:#fff;color:#111;--k:#fff}
+#menu .w.intro .tx b{font-size:10px}
+#menu .w:hover{background:var(--k);color:var(--kf)}
+#menu .w.hubc:hover{background:#fff;color:#111}
+#menu .w.cur{height:72px;background:var(--k);color:var(--kf);border-radius:2.8px}
+#menu .w.cur .ar{opacity:1}
+#menu .ln{position:absolute;left:10px;right:10px;height:1px;background:currentColor;opacity:.9;pointer-events:none}
+#menu .ln.t{top:7px}#menu .ln.b{bottom:7px}
+#menu .tx{display:block;min-width:0;text-transform:uppercase;letter-spacing:-.01em;padding-top:2px}
+#menu .tx b{display:block;font-family:"YouandiNewKrTitle",-apple-system,sans-serif;font-weight:700;font-size:12.5px;line-height:1.25;white-space:nowrap}
+#menu .tx em{display:block;font-style:normal;font-weight:500;font-size:12px;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+#menu .tx small{display:block;font-size:9.5px;line-height:1.35;font-weight:400;letter-spacing:-.01em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu .ar{flex:none;display:block}
+@media(max-width:800px){#menu{left:6px;right:6px;bottom:8px;gap:2px;height:60px}#menu .w,#menu .w.hubc,#menu .w.intro{flex:1 1 0;height:52px;padding:0 6px}#menu .w.cur{height:60px}#menu .tx small{display:none}#menu .tx b{font-size:9px;letter-spacing:-.01em;white-space:normal;word-break:keep-all}#menu .tx em{font-size:9px;letter-spacing:0;white-space:normal}#menu .ar{display:none}#menu .ln{left:6px;right:6px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <div id="brand"><img id="brandLogo" src="assets/brand/hc_lockup_white.svg" alt="Hyundai Card"></div>
+  <div id="chip">허브</div>
+  <div id="hubTitle">HYUNDAI CARD SPACE<small>들어갈 방을 선택하세요</small></div>
+  <div class="act">
+    <button id="btnCine" class="hide">건너뛰기 SKIP</button>
+  </div>
+  <button id="snd" class="hide" aria-label="sound"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <div id="side" class="panel"></div>
+  <div id="musTop">MUSIC LIBRARY · NOW PLAYING (16)</div>
+  <div id="mus"><div class="g" id="musG"></div><h3 id="musT"></h3><div class="a" id="musA"></div><div class="bar" id="musBar"><i id="musFill"></i></div><div class="n" id="musN"></div><button id="musGo" class="hide">클릭해서 듣기</button></div>
+  <div id="cHud">SUPER CONCERT 28 · 2026.10 · GOYANG</div>
+  <div id="hint">드래그로 둘러보기 · 클릭으로 이동·선택 · 휠로 줌</div>
+</div>
+<div id="menu">
+<button data-room="main" class="w "><i class="ln t"></i><i class="ln b"></i><span class="tx"><b>MAIN HALL</b><em>메인홀</em><small>카드 히스토리 · 신규카드</small></span><svg class="ar" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"></svg></button><button data-room="cinema" class="w "><i class="ln t"></i><i class="ln b"></i><span class="tx"><b>SCREENING</b><em>상영관</em><small>그린카드 런칭 필름</small></span><svg class="ar" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"></svg></button><button data-room="music" class="w "><i class="ln t"></i><i class="ln b"></i><span class="tx"><b>MUSIC LIBRARY</b><em>뮤직라이브러리</em><small>음악 커버 라이브러리</small></span><svg class="ar" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"></svg></button><button data-room="concert" class="w "><i class="ln t"></i><i class="ln b"></i><span class="tx"><b>SUPER CONCERT</b><em>슈퍼콘서트</em><small>2007–2026 · THE WEEKND</small></span><svg class="ar" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"></svg></button><button data-intro class="w intro"><i class="ln t"></i><i class="ln b"></i><span class="tx"><b>INTRO</b><em>인트로</em></span></button>
+</div>
+<div id="veil"></div>
+
+<div class="modal" id="mConcert"><div class="mbox"><div class="l"><img id="mImg" alt=""></div><div class="r"><small>SUPER CONCERT '07–'26</small><h2 id="mTitle">SUPER CONCERT 01</h2><p>사진 자리표시입니다. 실제 사진이 들어갈 자리에 같은 비율의 이미지가 놓입니다.</p><button id="mDown">사진 다운로드 PNG</button><button class="ghost" data-close>닫기</button></div></div></div>
+<div class="modal" id="mCard"><div class="mbox"><div class="l"><canvas id="mCv" width="420" height="520"></canvas></div><div class="r"><small>NEW CARD</small><h2>the Green Edition4</h2><p style="font-weight:700;color:#e9e9e7">My First Luxury</p><p>국내외 가맹점 1.5% M포인트 적립(전월 50만원 이상)</p><p>여행·해외·다이닝 5% M포인트 적립(전월 100만원 이상)</p><p>매년 15만원권 바우처</p><div id="dsg" style="display:flex;gap:6px;flex-wrap:wrap"><button data-d="0">Essential</button><button class="ghost" data-d="1">Powder</button><button class="ghost" data-d="2">Ombre</button></div><button id="mFlip" class="ghost">앞 / 뒤 뒤집기</button><p style="font-size:11px;color:#888">연회비 200,000원 · 출처 hyundaicard.com (2026-12-01 기준)</p><button id="mGo" data-url="https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4">카드 자세히 보기</button><button class="ghost" data-close>닫기</button></div></div></div>
+<div id="boot">HYUNDAI CARD SPACE</div>
+<canvas id="introFx"></canvas><button id="skip">SKIP</button>
+<div id="grain"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ================= 설정 ================= */
+const NEW_CARD = {name:'그린카드', front:'assets/cards/greencard_front.png'};
+const VIDEO_SRC = 'assets/video/greencard_launch.mp4';
+const SANS = '"YouandiNewKrText", -apple-system, "Apple SD Gothic Neo", "Pretendard", sans-serif';
+const TITLE = '"YouandiNewKrTitle", -apple-system, "Apple SD Gothic Neo", "Pretendard", sans-serif';
+/* 서체: 캔버스 텍스트를 그리기 전에 가변 폰트 로드 완료를 보장(최대 6초 대기 후 폴백) */
+await Promise.race([Promise.all(['300','500','700','800','900'].flatMap(w=>[document.fonts.load(w+' 20px YouandiNewKrTitle'),document.fonts.load(w+' 20px YouandiNewKrText')])),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+console.log('[font] Title',document.fonts.check('700 20px YouandiNewKrTitle'),'Text',document.fonts.check('500 20px YouandiNewKrText'));
+const CARD_AR = 956/604;
+const CARD_W = 0.9, CARD_H = CARD_W*CARD_AR, CARD_T = 0.016;
+
+/* 라운드 시스템(공식 플레이트 원 피팅 실측): 일반 플라스틱 23.2px/604px = 0.0385, 메탈 33px/604px = 0.055. 카드형 판·UI 반경 = 짧은 변 x ROUND. 카드 플레이트 자체는 원본 PNG 알파가 곡률을 만든다(지오메트리로 깎지 않음) */
+const ROUND=0.0385,ROUND_METAL=0.055;
+function rrGeo(w,h){
+  const r=Math.min(w,h)*ROUND,s=new THREE.Shape(),x=-w/2,y=-h/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);
+  const g=new THREE.ShapeGeometry(s,4),p=g.attributes.position,uv=new Float32Array(p.count*2);
+  for(let i=0;i<p.count;i++){uv[i*2]=p.getX(i)/w+.5;uv[i*2+1]=p.getY(i)/h+.5}
+  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));return g;
+}
+/* 판형 박스: 앞면 짧은 변 x ROUND (두께의 절반을 넘지 않게) */
+function rbox(p,w,h,d,mat,x,y,z){
+  const dims=[w,h,d].sort((a,b)=>a-b),r=Math.min(dims[1]*ROUND,dims[0]/2.05);
+  const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),mat);m.position.set(x,y,z);p.add(m);return m;
+}
+/* UI 모서리: 요소 짧은 변 x ROUND (최소 2px) */
+const roundEls=['#musTop','#brand','#mus','#musGo','#chip','#menu','#menu button','.act button','.act label','#side','#side button','#snd','.mbox','.mbox button'];
+const roRound=new ResizeObserver(es=>es.forEach(e=>{const b=e.target.getBoundingClientRect();e.target.style.borderRadius=Math.max(2,Math.min(b.width,b.height)*ROUND)+'px'}));
+document.querySelectorAll(roundEls.join(',')).forEach(el=>roRound.observe(el));
+
+/* 히스토리 카드: assets/cards/history/cards.json (cards_all.json 원문 발췌 48종, 원본 플레이트 그대로) */
+let HIST=[];
+try{HIST=await fetch('assets/cards/history/cards.json').then(r=>r.json())}catch(e){console.warn('history cards.json 로드 실패',e)}
+/* 뮤직 라이브러리 재생 목록: assets/music/tracks.json [{id,title,artist,album,year,genre,decade,audio,cover}] */
+let TRACKS=[];
+try{TRACKS=await fetch('assets/music/tracks.json').then(r=>r.json())}catch(e){console.warn('tracks.json 로드 실패',e)}
+const HIST_GROUPS=[['프리미엄','PREMIUM'],['범용','GENERAL'],['제휴','PARTNER']];
+const histFile=h=>'history/'+h.file;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* 방별 팔레트: 외형 교체 시 이 상수와 build* 함수만 바꿔 끼우면 됨 */
+/* v4: 무채색 + 키컬러 1개(KEY = DIVE 음악 블루. 가이드 값이 코드에 없어 #1E4BFF로 상수화) */
+const KEY=0x1E4BFF;
+const PALETTE={
+  hub:{bg:0x050505},
+  mainHall:{bg:0xF4F4F2,floor:0xE9E9E6,wall:0xF4F4F2,ceil:0xEFEFEC,joint:0xD6D6D2,ink:0x111111},
+  screening:{bg:0x050505,floor:0x141414,wall:0x070707,side:0x1c1c1e,seat:0x24242a,aisle:0xbdbdbd},
+  musicLib:{ringBack:0x000000,ringBackOpacity:.5,ringDim:.55,bg:0x050505,floor:0x3a3a3a,wall:0x0a0a0a,metal:0x232426,brass:0x8c8c8c,warm:0xffffff},
+  superConcert:{bg:0x050505,floor:0x0e0e0e,wall:0x060606,frame:0x303030,brass:0x8c8c8c,key:KEY}
+};
+/* ================= 유틸 ================= */
+const $ = id => document.getElementById(id);
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const clamp = THREE.MathUtils.clamp;
+const V3 = (x,y,z)=>new THREE.Vector3(x,y,z);
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function canvasTex(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function rrect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+const pad2 = n=>String(n).padStart(2,'0');
+(function(){const c=mkCanvas(160,160),x=c.getContext('2d'),id=x.createImageData(160,160),d=id.data,r=rng(9);for(let i=0;i<d.length;i+=4){const v=r()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}x.putImageData(id,0,0);document.getElementById('grain').style.backgroundImage='url('+c.toDataURL('image/png')+')'})();
+const stdMat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:0,envMapIntensity:.12},o));
+const basic=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c},o));
+function addBox(p,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);p.add(m);return m}
+function addPlane(p,w,h,mat,x,y,z,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;p.add(m);return m}
+
+/* ================= 렌더러 / 씬 / 카메라 ================= */
+const cv = $('c');
+const renderer = new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+const PR_MAX = Math.min(window.devicePixelRatio||1,new URLSearchParams(location.search).get('pr')?+new URLSearchParams(location.search).get('pr'):1.5);
+let PR = PR_MAX;
+renderer.setPixelRatio(PR);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera = new THREE.PerspectiveCamera(60,1,0.05,260);
+camera.rotation.order='YXZ';
+let introLayoutFn=null;
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(introLayoutFn)introLayoutFn()}
+addEventListener('resize',resize);resize();
+
+/* ================= 카메라 리그 ================= */
+const rig={pos:V3(0,0,0),yaw:0,pitch:0,lookYaw:0,lookPitch:0,tYaw:0,tPitch:0,fov:60,tFov:60};
+const LIM_YAW=THREE.MathUtils.degToRad(70), LIM_PITCH=THREE.MathUtils.degToRad(35);
+function poseFrom(pos,look){const d=look.clone().sub(pos);return{yaw:Math.atan2(-d.x,-d.z),pitch:Math.atan2(d.y,Math.hypot(d.x,d.z))}}
+function setRig(pos,look){const a=poseFrom(pos,look);rig.pos.copy(pos);rig.yaw=a.yaw;rig.pitch=a.pitch;rig.lookYaw=rig.lookPitch=rig.tYaw=rig.tPitch=0}
+function moveRig(pos,look,ms=1200){
+  const a=poseFrom(pos,look),p0=rig.pos.clone(),y0=rig.yaw,pi0=rig.pitch;
+  let dy=a.yaw-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+  rig.tYaw=0;rig.tPitch=0;
+  return tween(ms,k=>{rig.pos.lerpVectors(p0,pos,k);rig.yaw=y0+dy*k;rig.pitch=pi0+(a.pitch-pi0)*k});
+}
+function applyCamera(dt){
+  const f=1-Math.exp(-dt*8);
+  rig.lookYaw+=(rig.tYaw-rig.lookYaw)*f;rig.lookPitch+=(rig.tPitch-rig.lookPitch)*f;
+  const ff=1-Math.exp(-dt*6);
+  if(Math.abs(rig.tFov-rig.fov)>.01){rig.fov+=(rig.tFov-rig.fov)*ff;camera.fov=rig.fov;camera.updateProjectionMatrix()}
+  camera.position.copy(rig.pos);
+  camera.rotation.set(rig.pitch+rig.lookPitch,rig.yaw+rig.lookYaw,0);
+  camera.updateMatrixWorld();
+}
+
+/* ================= 트윈 ================= */
+const tweens=new Set();
+function tween(ms,fn,easing=ease){return new Promise(res=>{tweens.add({ms,el:0,fn,easing,res})})}
+function stepTweens(dt){for(const t of [...tweens]){t.el+=dt*1000;const r=Math.min(1,t.el/t.ms);t.fn(t.easing(r),r);if(r>=1){tweens.delete(t);t.res()}}}
+
+/* ================= 카드 텍스처/플레이트 ================= */
+const texLoader=new THREE.TextureLoader();
+const texCache={};
+function getCardTex(file){
+  if(!texCache[file]){const t=texLoader.load('assets/cards/'+file);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=renderer.capabilities.getMaxAnisotropy();texCache[file]=t}
+  return texCache[file];
+}
+/* 카드 플레이트: 실제 두께 0.3mm / 짧은 변 53.98mm = 짧은 변 x 0.00556. 둥근 사각 Shape 직접 압출(앞·뒤·옆 3그룹), 모서리 반경은 PNG 알파에서 카드마다 실측 */
+const CARD_TH=CARD_W*0.3/53.98;
+function rrPath(p,w,h,r){const x=-w/2,y=-h/2;p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.absarc(x+w-r,y+r,r,-Math.PI/2,0);p.lineTo(x+w,y+h-r);p.absarc(x+w-r,y+h-r,r,0,Math.PI/2);p.lineTo(x+r,y+h);p.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);p.lineTo(x,y+r);p.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return p}
+const cgCache={};
+function cardGeo(rr){
+  const key=rr.toFixed(4);if(cgCache[key])return cgCache[key];
+  const w=CARD_W,h=CARD_H,T=CARD_TH;
+  const raw=rrPath(new THREE.Shape(),w,h,rr*w).getPoints(10),P=[];
+  for(const p of raw){const q=P[P.length-1];if(!q||Math.hypot(p.x-q.x,p.y-q.y)>1e-6)P.push(p)}
+  if(Math.hypot(P[0].x-P[P.length-1].x,P[0].y-P[P.length-1].y)<1e-6)P.pop();
+  let area=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];area+=a.x*b.y-b.x*a.y}
+  const ccw=area>0,tri=THREE.ShapeUtils.triangulateShape(P,[]);
+  const pos=[],nor=[],uv=[];
+  const tr=(a,b,c,na,nb,nc,ua,ub,uc,want)=>{ /* want=원하는 앞면 방향, 반대면 감김이면 뒤집기 */
+    const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+    const n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];
+    if(n[0]*want[0]+n[1]*want[1]+n[2]*want[2]<0){[b,c]=[c,b];[nb,nc]=[nc,nb];[ub,uc]=[uc,ub]}
+    for(const [v,nn,u] of[[a,na,ua],[b,nb,ub],[c,nc,uc]]){pos.push(...v);nor.push(...nn);uv.push(...u)}
+  };
+  const U=p=>[p.x/w+.5,p.y/h+.5];
+  for(const t of tri){const [a,b,c]=t.map(i=>P[i]);tr([a.x,a.y,T/2],[b.x,b.y,T/2],[c.x,c.y,T/2],[0,0,1],[0,0,1],[0,0,1],U(a),U(b),U(c),[0,0,1])}
+  const nF=pos.length/3;
+  for(const t of tri){const [a,b,c]=t.map(i=>P[i]),m=p=>{const u=U(p);return[1-u[0],u[1]]};tr([a.x,a.y,-T/2],[b.x,b.y,-T/2],[c.x,c.y,-T/2],[0,0,-1],[0,0,-1],[0,0,-1],m(a),m(b),m(c),[0,0,-1])}
+  const nB=pos.length/3-nF;
+  const N=P.length,en=[];
+  for(let i=0;i<N;i++){const a=P[i],b=P[(i+1)%N],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;en.push(ccw?[dy/L,-dx/L]:[-dy/L,dx/L])}
+  const vn=i=>{const p=en[(i+N-1)%N],q=en[i],x=p[0]+q[0],y=p[1]+q[1],L=Math.hypot(x,y)||1;return[x/L,y/L,0]};
+  for(let i=0;i<N;i++){
+    const j=(i+1)%N,a=P[i],b=P[j],na=vn(i),nb=vn(j),o=[en[i][0],en[i][1],0];
+    const A=[a.x,a.y,T/2],B=[b.x,b.y,T/2],C=[b.x,b.y,-T/2],D=[a.x,a.y,-T/2],z=[0,0];
+    tr(A,D,C,na,na,nb,z,z,z,o);tr(A,C,B,na,nb,nb,z,z,z,o);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.addGroup(0,nF,0);g.addGroup(nF,nB,1);g.addGroup(nF+nB,pos.length/3-nF-nB,2);
+  return cgCache[key]=g;
+}
+/* 모서리 반경 실측: 원본 PNG 알파에서 4모서리 대각선 교차점(소수점 보간)으로 r = s/(1-1/sqrt2), 짧은 변 대비 비율. 실패하면 0.0385 폴백 */
+const infoCache={};
+function measureCard(im){
+  const W=im.naturalWidth,H=im.naturalHeight,c=mkCanvas(W,H),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,W,H).data,al=(i,j)=>(i<0||j<0||i>=W||j>=H)?0:d[(j*W+i)*4+3]/255;
+  const A=(px,py)=>{const fx=px-.5,fy=py-.5,x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0;return(al(x0,y0)*(1-tx)+al(x0+1,y0)*tx)*(1-ty)+(al(x0,y0+1)*(1-tx)+al(x0+1,y0+1)*tx)*ty};
+  const mx=W>>1,my=H>>1;let L=0,R=W-1,T=0,B=H-1;
+  while(L<W&&!d[(my*W+L)*4+3])L++;while(R>0&&!d[(my*W+R)*4+3])R--;while(T<H&&!d[(T*W+mx)*4+3])T++;while(B>0&&!d[(B*W+mx)*4+3])B--;
+  const eL=L+(1-al(L,my)),eR=R+al(R,my),eT=T+(1-al(mx,T)),eB=B+al(mx,B),sh=Math.min(eR-eL,eB-eT),rs=[];
+  for(const [cx,cy,dx,dy] of[[eL,eT,1,1],[eR,eT,-1,1],[eL,eB,1,-1],[eR,eB,-1,-1]]){let s=0;while(s<160&&A(cx+dx*s,cy+dy*s)<.5)s+=.05;rs.push(s/(1-Math.SQRT1_2)/sh)}
+  rs.sort((a,b)=>a-b);const r=(rs[1]+rs[2])/2,spread=rs[3]-rs[0];
+  const band=sh*.03;let er=0,eg=0,eb=0,en=0,ar=0,ag=0,ab=0,an=0;
+  for(let j=0;j<H;j+=2)for(let i=0;i<W;i+=2){const o=(j*W+i)*4;if(d[o+3]<250)continue;
+    ar+=d[o];ag+=d[o+1];ab+=d[o+2];an++;
+    if(i-eL<band||eR-i<band||j-eT<band||eB-j<band){er+=d[o];eg+=d[o+1];eb+=d[o+2];en++}}
+  const ok=r>.02&&r<.09&&spread<.012;
+  return{r:ok?r:ROUND,rMeasured:r,spread,ok,avg:an?[ar/an/255,ag/an/255,ab/an/255]:[.8,.8,.8],edge:en?[er/en/255,eg/en/255,eb/en/255]:[.5,.5,.5]};
+}
+function cardInfo(file){
+  return infoCache[file]||(infoCache[file]=new Promise(res=>{
+    const im=new Image();im.onload=()=>{let i=null;try{i=measureCard(im)}catch(e){}res(i||{r:ROUND,ok:false,avg:[.8,.8,.8],edge:[.5,.5,.5]})};
+    im.onerror=()=>res({r:ROUND,ok:false,avg:[.8,.8,.8],edge:[.5,.5,.5]});im.src='assets/cards/'+file;
+  }).then(i=>{infoCache[file].v=i;return i}));
+}
+const sc3=(a,k=1)=>new THREE.Color().setRGB(a[0]*k,a[1]*k,a[2]*k,THREE.SRGBColorSpace);
+function applyCardInfo(m,i,hasBack){
+  m.geometry=cardGeo(i.r);const [fm,bm,sm]=m.userData.mats;
+  sm.color.copy(sc3(i.edge,.78));if(!hasBack)bm.color.copy(sc3(i.avg));m.userData.info=i;
+}
+function plateMats(frontMap,backMap){
+  return[new THREE.MeshBasicMaterial({map:frontMap,alphaTest:.5,toneMapped:false}),
+    new THREE.MeshBasicMaterial({color:backMap?0xffffff:0xc8c8c4,map:backMap||null,alphaTest:.5,toneMapped:false}),
+    new THREE.MeshStandardMaterial({color:0x777777,roughness:.5,metalness:.1,envMapIntensity:.3})];
+}
+function makePlate(frontMap,backMap,file){
+  const mats=plateMats(frontMap,backMap),m=new THREE.Mesh(cardGeo(ROUND),mats);m.userData.mats=mats;
+  if(file)cardInfo(file).then(i=>applyCardInfo(m,i,!!backMap));
+  return m;
+}
+function plateFade(m,k){for(const mt of m.userData.mats){const tr=k<.999;if(mt.transparent!==tr){mt.transparent=tr;mt.needsUpdate=true}mt.opacity=k}}
+function placeholderCardTex(){
+  const c=mkCanvas(604,956),x=c.getContext('2d');
+  rrect(x,0,0,604,956,44);x.clip();
+  x.fillStyle='#f6f6f3';x.fillRect(0,0,604,956);
+  x.strokeStyle='#aaa';x.lineWidth=3;x.setLineDash([14,10]);rrect(x,26,26,552,904,30);x.stroke();x.setLineDash([]);
+  x.fillStyle='#111';x.textAlign='center';
+  x.font='700 54px '+TITLE;x.fillText('그린카드',302,420);
+  x.font='700 34px '+SANS;x.fillText('원본 플레이트 자리',302,480);
+  x.font='700 20px '+SANS;x.fillStyle='#888';x.fillText('GREEN CARD · PLACEHOLDER',302,540);
+  x.fillText('assets/cards/greencard_front.png',302,900);
+  return canvasTex(c);
+}
+
+/* ================= 방 레지스트리 ================= */
+const ROOMS={};
+function defRoom(id,name,ox,o){
+  const R=Object.assign({id,name,offset:V3(ox,0,0),group:new THREE.Group(),vps:[],items:[],hot:[],vpIndex:0,dark:false,bg:0x111111,fog:null,update(){}},o);
+  R.group.position.copy(R.offset);R.group.visible=false;scene.add(R.group);ROOMS[id]=R;return R;
+}
+function addVp(R,name,pos,look,floorY=0){R.vps.push({name,pos:V3(pos[0]+R.offset.x,pos[1],pos[2]+R.offset.z),look:V3(look[0]+R.offset.x,look[1],look[2]+R.offset.z),floorY,lx:pos[0],lz:pos[2]})}
+function addHotspots(R,color){
+  const ringG=new THREE.RingGeometry(.2,.27,40).rotateX(-Math.PI/2),discG=new THREE.CircleGeometry(.5,24).rotateX(-Math.PI/2);
+  R.vps.forEach((v,i)=>{
+    const g=new THREE.Group();g.position.set(v.lx,v.floorY+.03,v.lz);
+    const ring=new THREE.Mesh(ringG,basic(color,{transparent:true,opacity:.95}));
+    const dot=new THREE.Mesh(new THREE.CircleGeometry(.1,20).rotateX(-Math.PI/2),basic(color));
+    const disc=new THREE.Mesh(discG,basic(color,{transparent:true,opacity:.0001,depthWrite:false}));
+    disc.userData.act=()=>moveVp(R,i);
+    g.add(ring,dot,disc);g.userData.idx=i;R.group.add(g);R.hot.push(g);R.items.push(disc);
+  });
+}
+function refreshHot(R){R.hot.forEach(g=>g.visible=(g.userData.idx!==R.vpIndex)&&!(R.id==='cinema'&&cinema.seated))}
+async function moveVp(R,i,ms){
+  if(busy||detail.obj)return;
+  if(R.id==='concert')concertCineStop();
+  R.vpIndex=i;refreshHot(R);setChip();
+  const v=R.vps[i];if(ms==null)ms=rig.pos.distanceTo(v.pos)<2?600:900;await moveRig(v.pos,v.look,ms);
+}
+let current='hub',busy=false;
+function setChip(){
+  const R=ROOMS[current];
+  let t=current==='hub'?'허브':R.name+' · '+(current==='cinema'&&cinema.seated?'객석':R.vps[R.vpIndex].name);
+  $('chip').textContent=t;
+}
+function showRoom(id){
+  for(const k in ROOMS)ROOMS[k].group.visible=(k===id);
+  const R=ROOMS[id];
+  scene.background=new THREE.Color(R.bg);
+  scene.fog=R.fog?(R.fog.length===2?new THREE.FogExp2(R.fog[0],R.fog[1]):new THREE.Fog(R.fog[0],R.fog[1],R.fog[2])):null;
+  rig.fov=rig.tFov=R.fov||60;camera.fov=rig.fov;camera.updateProjectionMatrix();
+  $('cHud').classList.toggle('on',id==='concert');if(id!=='concert'){$('btnCine').classList.add('hide');concertCineStop()}
+  document.body.classList.toggle('dark',R.dark);document.body.classList.toggle('light',!!R.light);
+  document.documentElement.style.background=document.body.style.background='#'+new THREE.Color(R.bg).getHexString();
+  document.querySelectorAll('#menu button').forEach(b=>{b.classList.toggle('cur',b.dataset.room===id);b.classList.toggle('on',b.dataset.room===id)});
+  $('hubTitle').style.opacity=id==='hub'?1:0;
+  if(current==='music'&&id!=='music')musLeave();
+  if(current==='cinema'&&id!=='cinema')cinemaReset();
+  current=id;hovObj=pressObj=null;
+  if(id==='main')startAppear();
+  if(id==='music')musEnter();
+  if(id==='concert')concertCineStart();
+}
+
+/* ================= 상세 보기(카드/LP 날아오기) ================= */
+const detail={obj:null,t:0,dir:0,spin:0,flip:0,flipTo:0,R:null,o:null,cfg:null};
+const tmpQ=new THREE.Quaternion(),tmpQ2=new THREE.Quaternion(),tmpV=new THREE.Vector3();
+function showSide(html){const s=$('side');s.innerHTML=html;s.classList.add('on')}
+function hideSide(){$('side').classList.remove('on')}
+/* 선택 카드는 항상 맨 위에(깊이 비교 Always + 깊이 기록 유지) -> 바닥·벽·테이블·유리에 잘리거나 가려지지 않음 */
+function detailTop(o,on){const ms=o.userData&&o.userData.mats;if(!ms)return;o.renderOrder=on?1000:0;for(const m of ms){m.depthFunc=on?THREE.AlwaysDepth:THREE.LessEqualDepth;m.needsUpdate=true}}
+function openDetail(obj,R,cfg){
+  if(detail.obj||busy)return;
+  detailTop(obj,true);
+  detail.obj=obj;detail.R=R;detail.cfg=cfg;detail.t=0;detail.dir=1;detail.spin=0;
+  detail.o={pos:obj.position.clone(),quat:obj.quaternion.clone(),scale:obj.scale.clone()};
+  showSide(cfg.html);
+}
+function closeDetail(){if(detail.obj&&detail.dir>0){detail.dir=-1;hideSide()}}
+/* 카드는 화면 좌측~중앙, 설명 패널은 카드 바로 오른쪽(카드 높이에 맞춤). 좁은 화면은 카드 위·패널 아래 */
+function detailLayout(){
+  const W=innerWidth,H=innerHeight,dist=detail.cfg.dist,th=Math.tan(camera.fov*Math.PI/360),visH=2*dist*th,wide=W>=760&&W/H>=1;
+  let ch,cw,cx,cy,panel;
+  if(wide){
+    ch=H*.62;cw=ch*CARD_W/CARD_H;const pw=Math.min(380,Math.max(280,W*.3)),gap=36,left=Math.max(16,(W-(cw+gap+pw))/2);
+    cx=left+cw/2;cy=H*.5;panel={left:left+cw+gap,top:cy-ch/2,width:pw,height:ch};
+  }else{
+    ch=Math.min(H*.36,W*.8*CARD_H/CARD_W);cw=ch*CARD_W/CARD_H;cx=W/2;cy=84+ch/2;
+    panel={left:14,top:cy+ch/2+14,width:W-28,height:null,maxH:H-(cy+ch/2+14)-100};
+  }
+  const sc=ch/H*visH/CARD_H;
+  return{sc,pos:V3((cx/W*2-1)*dist*th*camera.aspect,(1-cy/H*2)*visH/2,-dist),panel};
+}
+function updateDetail(dt){
+  if(!detail.obj)return;
+  detail.t=clamp(detail.t+detail.dir*dt/.95,0,1);
+  const k=ease(detail.t),o=detail.o,L=detailLayout();
+  detail.spin+=dt*.7;
+  tmpV.copy(L.pos).applyMatrix4(camera.matrixWorld).sub(detail.R.offset);
+  detail.flip+=(detail.flipTo-detail.flip)*(1-Math.exp(-dt*6));tmpQ.setFromAxisAngle(V3(0,1,0),Math.sin(detail.spin)*.1+detail.flip); /* 좌우로 천천히 흔들어 두께·옆면을 보여줌 */
+  tmpQ2.copy(camera.quaternion).multiply(tmpQ);
+  detail.obj.position.lerpVectors(o.pos,tmpV,k);detail.obj.position.y+=Math.sin(k*Math.PI)*.45; /* 날아가는 경로를 위로 띄움 */
+  detail.obj.quaternion.slerpQuaternions(o.quat,tmpQ2,k);
+  detail.obj.scale.lerpVectors(o.scale,V3(L.sc,L.sc,L.sc),k);
+  if(detail.dir>0){const s=$('side'),p=L.panel;s.style.left=p.left+'px';s.style.top=p.top+'px';s.style.width=p.width+'px';
+    if(p.height){s.style.height=p.height+'px';s.style.maxHeight='none'}else{s.style.height='auto';s.style.maxHeight=Math.max(160,p.maxH)+'px'}}
+  if(detail.dir<0&&detail.t<=0){detail.obj.position.copy(o.pos);detail.obj.quaternion.copy(o.quat);detail.obj.scale.copy(o.scale);detailTop(detail.obj,false);detail.obj=null;detail.flip=detail.flipTo=0}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button');if(!b)return;
+  if(b.dataset.url){if(/^https:\/\/www\.hyundaicard\.com\//.test(b.dataset.url))window.open(b.dataset.url,'_blank','noopener')}
+  else if(b.hasAttribute('data-x'))closeDetail();
+  else if(b.dataset.d!=null&&detail.cfg&&detail.obj===main.nc)setNcDesign(+b.dataset.d);
+  else if(b.hasAttribute('data-flip')&&detail.obj===main.nc)detail.flipTo+=Math.PI;
+});
+
+/* ================= 허브: 테서랙트 ================= */
+const hub=defRoom('hub','허브',0,{bg:0x050505,fog:[0x050505,8,40]});
+hub.ex=0;hub.boost=0;
+const SP=2*CARD_AR; /* 패널 3.166 x 2 = 카드 원본 비율 1.583:1 */
+(function buildHub(){
+  const g=hub.group;
+  const tunnel=new THREE.Group();g.add(tunnel);hub.tunnel=tunnel;
+  const outer=new THREE.Group();tunnel.add(outer);hub.loops=outer;
+  const pg=rrGeo(SP-.04,2-.04),eg=new THREE.EdgesGeometry(pg);
+  const glassA=basic(0x1b1b1d,{transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
+  const floorM=basic(0x4a4a4a,{side:THREE.DoubleSide});
+  const glassB=basic(0x2a2a2c,{transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false});
+  const lineM=new THREE.LineBasicMaterial({color:0x7a7a7a,transparent:true,opacity:.55});
+  const lineS=new THREE.LineBasicMaterial({color:0x555555,transparent:true,opacity:.5});
+  const panels=[];hub.panels=panels;
+  const r=rng(7),r2=rng(31);
+  const bq=(U,Vv)=>new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(U,Vv,new THREE.Vector3().crossVectors(U,Vv)));
+  const qF=bq(V3(0,0,1),V3(1,0,0)),qW=bq(V3(0,0,1),V3(0,1,0));
+  const ghostG=new THREE.PlaneGeometry(2,SP);
+  
+  function ghost(m){
+    if(!HIST.length)return;
+    const h=HIST[Math.floor(r2()*HIST.length)];
+    const gm=new THREE.Mesh(ghostG,basic(0xffffff,{map:getCardTex(histFile(h)),transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));gm.rotation.z=Math.PI/2;gm.position.z=.012;m.add(gm);
+    m.material=m.material.clone();m.userData.gp={gm,base:m.material.opacity,h:0};hub.items.push(m);
+  }
+  function add(x,y,z,q,k){
+    const isFloor=(y===-2&&q===qF),gb=r()<.22,m=new THREE.Mesh(pg,isFloor?floorM:(gb?glassB:glassA));
+    m.position.set(x,y,z);m.quaternion.copy(q);
+    m.add(new THREE.LineSegments(eg,lineM));
+    if(k>=1&&r2()<.2&&!isFloor)ghost(m);
+    tunnel.add(m);
+    const dir=new THREE.Vector3(x,y,0);if(dir.lengthSq()<.01)dir.set(r()-.5,r()-.5,0);dir.normalize();
+    panels.push({k,d:.45*k/12,m,base:m.position.clone(),q:q.clone(),dir:dir.multiplyScalar(1),dist:9+r()*6,zk:-r()*2,axis:new THREE.Vector3(r()-.5,r()-.5,r()-.5).normalize(),ang:(r()<.5?-1:1)*(.4+r()*.7)});
+  }
+  const oM=[];
+  for(let k=0;k<13;k++){
+    const z=-k*SP;
+    for(const x of[-2,0,2]){add(x,-2,z,qF,k);add(x,2,z,qF,k)}
+    for(const y of[-1,1]){add(-3,y,z,qW,k);add(3,y,z,qW,k)}
+    /* 바깥 격자: 같은 패널이 상하좌우로 계속 이어짐 */
+    for(const y of[-6,-2,2,6])for(let x=-8;x<=8;x+=2){if(Math.abs(y)===2&&Math.abs(x)<=2)continue;oM.push([x,y,z,qF])}
+    for(const x of[-9,-3,3,9])for(let y=-5;y<=5;y+=2){if(Math.abs(x)===3&&Math.abs(y)<=1)continue;oM.push([x,y,z,qW])}
+    const pts=[V3(-3,-2,0),V3(3,-2,0),V3(3,2,0),V3(-3,2,0)];
+    const ln=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),lineS);ln.position.z=z+SP/2;outer.add(ln);
+  }
+  const im=new THREE.InstancedMesh(pg,basic(0x2c2c2e,{transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}),oM.length);
+  const dm=new THREE.Object3D(),corners=[[-1,-1],[1,-1],[1,1],[-1,1]],lp=[];
+  oM.forEach((o,i)=>{
+    dm.position.set(o[0],o[1],o[2]);dm.quaternion.copy(o[3]);dm.updateMatrix();im.setMatrixAt(i,dm.matrix);
+    const p4=corners.map(c=>V3(c[0]*SP/2,c[1],0).applyMatrix4(dm.matrix));
+    for(let j=0;j<4;j++){const a=p4[j],b=p4[(j+1)%4];lp.push(a.x,a.y,a.z,b.x,b.y,b.z)}
+  });
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+  const ls=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x4a4a4a,transparent:true,opacity:.5}));
+  im.frustumCulled=false;ls.frustumCulled=false;outer.add(im,ls);
+  /* 포털 4개 */
+  const names=[['main','MAIN HALL','메인홀','01'],['cinema','SCREENING','상영관','02'],['music','MUSIC LIBRARY','뮤직라이브러리','03'],['concert','SUPER CONCERT','슈퍼콘서트','04']];
+  const pos=[[-1.45,.95],[1.45,.95],[-1.45,-.95],[1.45,-.95]];
+  hub.portals={};
+  const portalG=new THREE.Group();g.add(portalG);
+  hub.pc={};
+  names.forEach((n,i)=>{
+    const c=mkCanvas(1024,647),x=c.getContext('2d');x.fillStyle='#0b0b0b';x.fillRect(0,0,1024,647);
+    const tex=canvasTex(c);hub.pc[n[0]]={c,x,tex,n};
+    const mat=basic(0xffffff,{map:tex,fog:false,toneMapped:false});
+    const grp=new THREE.Group();grp.position.set(pos[i][0],pos[i][1],-8);
+    const m=new THREE.Mesh(rrGeo(2.7,2.7/CARD_AR),mat);
+    const ln=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x8a8a8a}));
+    grp.add(m,ln);portalG.add(grp);
+    m.userData.act=()=>goRoom(n[0]);m.userData.portal=n[0];m.userData.grp=grp;
+    hub.items.push(m);hub.portals[n[0]]={grp,mesh:m,glow:{material:{opacity:0}}};
+  });
+  hub.update=(dt,t)=>{
+    hub.boost*=Math.exp(-dt*1.5);
+    tunnel.position.z=(tunnel.position.z+(.9+hub.boost)*dt+SP)%SP;
+    tunnel.rotation.z=Math.sin(t*.15)*.012;
+    for(const k in hub.portals){const p=hub.portals[k];const s=1+(p.hover?.04:0);p.grp.scale.setScalar(s);p.glow.material.opacity=.4}
+    for(const p of panels){const u=p.m.userData.gp;if(!u)continue;const tg=hub.hoverPanel===p.m?1:0;u.h+=(tg-u.h)*Math.min(1,dt/(tg?.18:.24));p.m.material.opacity=u.base*(1-.95*u.h);u.gm.material.opacity=.22+.7*u.h}
+    applyExplode(hub.ex);
+  };
+  hub.pose=()=>setRig(V3(0,0,0),V3(0,0,-8));
+  hub.ex=0;
+})();
+const _eq=new THREE.Quaternion();
+function applyExplode(e){
+  for(const p of hub.panels){
+    const ep=clamp((e-p.d)/.55,0,1);
+    p.m.position.copy(p.base).addScaledVector(p.dir,ep*p.dist);p.m.position.z+=ep*p.zk;
+    _eq.setFromAxisAngle(p.axis,p.ang*ep);p.m.quaternion.copy(p.q).multiply(_eq);
+  }
+  hub.loops.scale.set(1+e*2.5,1+e*2.5,1);
+  hub.portals&&Object.values(hub.portals).forEach(p=>p.grp.visible=true);
+}
+
+/* ================= 공용: 콘크리트 / 사인 / 트러스 / 호버 ================= */
+function concreteTex(hex,rep,seed=3,amp=12){
+  const c=mkCanvas(256,256),x=c.getContext('2d'),r=rng(seed);
+  x.fillStyle='#'+new THREE.Color(hex).getHexString();x.fillRect(0,0,256,256);
+  const id=x.getImageData(0,0,256,256),d=id.data;
+  for(let p=0;p<d.length;p+=4){const n=(r()-.5)*amp*2;d[p]=clamp(d[p]+n,0,255);d[p+1]=clamp(d[p+1]+n,0,255);d[p+2]=clamp(d[p+2]+n,0,255)}
+  x.putImageData(id,0,0);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=4;return t;
+}
+/* 사인 캔버스(최대 1024px): lines=[[text,baselineY(m),size(m),color,weight]] */
+function signTex(w,h,lines,o={}){
+  const k=Math.min(o.k||400,(o.max||1024)/Math.max(w,h)),c=mkCanvas(Math.max(8,Math.round(w*k)),Math.max(8,Math.round(h*k))),x=c.getContext('2d');
+  if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,c.width,c.height)}
+  x.textAlign=o.align||'left';
+  const ax=o.align==='center'?c.width/2:(o.pad||0)*k;
+  for(const [t,y,px,col,wt] of lines){x.fillStyle=col;x.font=(wt||800)+' '+Math.round(px*k)+'px '+((wt||800)>=800?TITLE:SANS);x.fillText(t,ax,Math.round(y*k))}
+  return canvasTex(c);
+}
+/* 모든 방 공통 사인 규칙: 같은 크기·같은 서체, 키컬러 1개만 방마다 다름 */
+function roomSign(g,x,y,z,ry,en,ko,fg,key){
+  const w=3.2,h=.7;
+  const s=addPlane(g,w,h,basic(0xffffff,{map:signTex(w,h,[[en,.4,.34,fg,900],[ko,.62,.15,fg,600]],{pad:.02}),transparent:true}),x,y,z,ry);s.material.alphaTest=.01;
+  const dx=-w/2+.27;addPlane(g,.5,.035,basic(key),x+dx*Math.cos(ry),y-h/2-.03,z-dx*Math.sin(ry),ry);
+  return s;
+}
+/* 트러스 막대 누적 -> InstancedMesh 1개 */
+function trussBars(bars,A,B,thick=.07,width=.55,step=.55){
+  const L=B.clone().sub(A),len=L.length(),dir=L.clone().normalize();
+  const side=new THREE.Vector3().crossVectors(dir,V3(0,1,0)).normalize().multiplyScalar(width/2),up=V3(0,width/2,0);
+  const n=Math.max(1,Math.round(len/step)),sp=len/n;
+  for(const sx of[-1,1])for(const sy of[-1,1]){const o=side.clone().multiplyScalar(sx).addScaledVector(up,sy);bars.push([A.clone().add(o),B.clone().add(o),thick])}
+  for(let i=0;i<=n;i++){
+    const p=A.clone().addScaledVector(dir,i*sp);
+    for(const sx of[-1,1])bars.push([p.clone().addScaledVector(side,sx).add(up),p.clone().addScaledVector(side,sx).sub(up),thick*.7]);
+    if(i<n){const q=p.clone().addScaledVector(dir,sp),f=(i%2)?1:-1;
+      for(const sx of[-1,1])bars.push([p.clone().addScaledVector(side,sx).addScaledVector(up,f),q.clone().addScaledVector(side,sx).addScaledVector(up,-f),thick*.6])}
+  }
+}
+function flushBars(g,bars,mat){
+  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat,bars.length),dm=new THREE.Object3D();
+  bars.forEach((b,i)=>{dm.position.copy(b[0]).add(b[1]).multiplyScalar(.5);dm.lookAt(b[1]);dm.scale.set(b[2],b[2],b[0].distanceTo(b[1]));dm.updateMatrix();im.setMatrixAt(i,dm.matrix)});
+  im.frustumCulled=false;g.add(im);return im;
+}
+function instAt(g,geo,mat,pts){const im=new THREE.InstancedMesh(geo,mat,pts.length),m=new THREE.Matrix4();pts.forEach((p,i)=>{m.makeTranslation(p[0],p[1],p[2]);im.setMatrixAt(i,m)});im.frustumCulled=false;g.add(im);return im}
+/* 호버/클릭 대상 등록: n = 부모 좌표계에서의 법선(+0.03m 이동) */
+const easeOut3=t=>1-Math.pow(1-t,3);
+function hv(o,n){o.userData.hv=n;o.userData.hb={p:o.position.clone(),s:o.scale.clone()};o.userData.h=0;o.userData.pk=0;return o}
+let hovObj=null,pressObj=null;
+function updateHover(dt){
+  const R=ROOMS[current];
+  for(const o of R.items){
+    const u=o.userData;if(!u.hv||u.noHover||o===detail.obj)continue;
+    const tg=o===hovObj?1:0,hh=u.h;
+    u.h=clamp(hh+(tg?dt/.18:-dt/.24),0,1);
+    const pt=o===pressObj?1:0;u.pk=clamp(u.pk+(pt?dt/.08:-dt/.08),0,1);
+    if(u.h===0&&hh===0&&u.pk===0)continue;
+    const k=easeOut3(u.h),sc=(1+(u.hs||.04)*k)*(1-.04*u.pk);
+    o.position.copy(u.hb.p).addScaledVector(u.hv,(u.hd||.03)*k);o.scale.copy(u.hb.s).multiplyScalar(sc);
+  }
+}
+
+/* ================= 메인홀 (타일 벽 갤러리) =================
+   치수(m): 홀 폭 2*HX, 길이 2*HZ, 높이 HALL_H. 벽 타일은 카드 비율(1:1.583), 줄눈 2cm, 하단 30cm는 받침 홈.
+   좌측 벽: 프리미엄 + 범용 / 우측 벽: 제휴. 타일 1칸 = 카드 1장(칸 폭의 85%). */
+const main=defRoom('main','메인홀',300,{bg:0xE4E4E2,light:true,fog:[0xE4E4E2,18,70]});
+const HX=5.64,HZ=9.94,TL_COLS=21,TB_COLS=12,TL_ROWS=4,TL_W=.92,TL_H=TL_W*CARD_AR,TL_GAP=.02,TL_PX=TL_W+TL_GAP,TL_PY=TL_H+TL_GAP,TL_Y0=.3;
+const HALL_H=TL_Y0+TL_ROWS*TL_PY,TL_BT=.012,TL_D=.026,TF=.052; /* TF = 벽면에서 타일 정면까지 */
+const tlZ=c=>(10-c)*TL_PX,tlXb=c=>(c-5.5)*TL_PX,tlY=r=>TL_Y0+TL_PY*(r+.5);
+const STRIPS=[-4.4,-1.6,1.6,4.4]; /* 천장 라인 조명 x */
+const CARD_FILL=.85,WALL_GAP=.004,WALL_S=TL_W*CARD_FILL/CARD_W;
+const NC_POS={x:0,z:-6.5},TABLE={w:1.7,l:7.0,y:.9,t:.045};
+/* 벽 셰이더 보정: 바닥 접촉·천장·모서리 음영(AO 느낌)을 월드 좌표로 계산해 알베도에 곱함. 그림자맵 없음 */
+function hallPatch(mat){
+  mat.onBeforeCompile=sh=>{
+    sh.uniforms.uOff={value:main.offset};
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vHW;\nuniform vec3 uOff;')
+      .replace('#include <project_vertex>','#include <project_vertex>\nvec4 hw=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nhw=instanceMatrix*hw;\n#endif\nvHW=(modelMatrix*hw).xyz-uOff;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vHW;
+float hallAO(vec3 p){
+  float a=mix(.72,1.0,smoothstep(.0,1.4,p.y));
+  a*=mix(.88,1.0,1.0-smoothstep(${(HALL_H-1.1).toFixed(2)},${HALL_H.toFixed(2)},p.y));
+  float dx=${HX.toFixed(2)}-abs(p.x),dz=${HZ.toFixed(2)}-abs(p.z);
+  float d=dx<dz?dz:dx;
+  a*=mix(.8,1.0,smoothstep(.0,1.1,d));
+  return a;
+}`).replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=hallAO(vHW);');
+  };
+  mat.customProgramCacheKey=()=>'hallAO';
+  return mat;
+}
+function softRect(x,cx,cy,w,h,blur,alpha,r){ /* 겹친 사각형으로 부드러운 접지 그림자(canvas filter 미사용) */
+  const n=12;for(let k=0;k<n;k++){const e=blur*(1-k/n);x.fillStyle='rgba(0,0,0,'+(alpha/n)+')';rrect(x,cx-w/2-e,cy-h/2-e,w+e*2,h+e*2,r+e);x.fill()}
+}
+function hallNoise(x,W,H,amp,seed){const id=x.getImageData(0,0,W,H),d=id.data,r=rng(seed);for(let i=0;i<d.length;i+=4){const n=(r()-.5)*amp;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0)}
+/* 바닥: 밝은 폴리시드 콘크리트. 얼룩 + 천장 라인 조명의 가짜 반사 + 벽 반사·접촉 음영 + 가구 접지 그림자 */
+function hallFloorTex(){
+  const W=1024,H=Math.round(W*HZ/HX),c=mkCanvas(W,H),x=c.getContext('2d'),sx=W/(2*HX),sz=H/(2*HZ),r=rng(31);
+  const X=v=>(v+HX)*sx,Z=v=>(v+HZ)*sz;
+  x.fillStyle='#bcbcb9';x.fillRect(0,0,W,H);
+  for(let i=0;i<80;i++){const cx=r()*W,cy=r()*H,rad=90+r()*260,dk=r()<.5,a=.03+r()*.04,gr=x.createRadialGradient(cx,cy,0,cx,cy,rad);
+    gr.addColorStop(0,dk?'rgba(70,70,68,'+a+')':'rgba(255,255,255,'+a*1.3+')');gr.addColorStop(1,'rgba(128,128,128,0)');x.fillStyle=gr;x.fillRect(cx-rad,cy-rad,rad*2,rad*2)}
+  for(const s of STRIPS){ /* 조명 반사: 넓은 번짐 + 가는 심 */
+    let g=x.createLinearGradient(X(s-.9),0,X(s+.9),0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(X(s-.9),0,X(s+.9)-X(s-.9),H);
+    g=x.createLinearGradient(X(s-.12),0,X(s+.12),0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(X(s-.12),0,X(s+.12)-X(s-.12),H)}
+  const edge=(x0,y0,x1,y1,wm,rx,ry,rw,rh)=>{ /* 벽 쪽에서 안쪽으로: 접촉 음영 + 타일 벽 반사 */
+    let g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(30,30,28,.38)');g.addColorStop(.2,'rgba(30,30,28,.08)');g.addColorStop(.35,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(rx,ry,rw,rh)};
+  edge(0,0,1.6*sx,0,0,0,0,1.6*sx,H);edge(W,0,W-1.6*sx,0,0,W-1.6*sx,0,1.6*sx,H);
+  edge(0,0,0,1.6*sz,0,0,0,W,1.6*sz);edge(0,H,0,H-1.6*sz,0,0,H-1.6*sz,W,1.6*sz);
+  softRect(x,X(0),Z(0),TABLE.w,TABLE.l,.45*sx,.42,.1*sx);
+  softRect(x,X(NC_POS.x),Z(NC_POS.z),1.4,1.4,.5*sx,.45,.05*sx);
+  hallNoise(x,W,H,7,5);
+  const t=canvasTex(c);t.anisotropy=8;return t;
+}
+function hallCeilTex(){
+  const W=1024,H=Math.round(W*HZ/HX),c=mkCanvas(W,H),x=c.getContext('2d'),sx=W/(2*HX),sz=H/(2*HZ);
+  const X=v=>(v+HX)*sx;
+  x.fillStyle='#d6d6d3';x.fillRect(0,0,W,H);
+  for(const s of STRIPS){
+    let g=x.createLinearGradient(X(s-1.3),0,X(s+1.3),0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.62)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(X(s-1.3),0,X(s+1.3)-X(s-1.3),H);
+    x.fillStyle='#8a8a87';rrect(x,X(s-.075),.5*sz,.15*sx,H-1*sz,.03*sx);x.fill();
+    x.fillStyle='#ffffff';rrect(x,X(s-.035),.55*sz,.07*sx,H-1.1*sz,.02*sx);x.fill()}
+  const eg=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(60,60,58,.3)');g.addColorStop(1,'rgba(60,60,58,0)');x.fillStyle=g;x.fillRect(rx,ry,rw,rh)};
+  eg(0,0,.9*sx,0,0,0,.9*sx,H);eg(W,0,W-.9*sx,0,W-.9*sx,0,.9*sx,H);eg(0,0,0,.9*sz,0,0,W,.9*sz);eg(0,H,0,H-.9*sz,0,H-.9*sz,W,.9*sz);
+  hallNoise(x,W,H,4,8);
+  return canvasTex(c);
+}
+function shadowTex(){
+  const c=mkCanvas(128,192),x=c.getContext('2d');softRect(x,64,96,78,126,24,.55,6);return canvasTex(c);
+}
+function buildMainHall(){
+  const R=main,g=R.group;
+  g.add(new THREE.HemisphereLight(0xffffff,0xbdbdba,2.3));
+  const dl=new THREE.DirectionalLight(0xffffff,1.5);dl.position.set(2,9,5);dl.target.position.set(0,0,0);g.add(dl,dl.target); /* 그림자 없음 */
+  const bm=(c,o)=>new THREE.MeshBasicMaterial(Object.assign({color:c,toneMapped:false},o));
+  /* 바닥·천장(굽기 텍스처) */
+  const fl=addPlane(g,HX*2,HZ*2,bm(0xffffff,{map:hallFloorTex()}),0,0,0);fl.rotation.x=-Math.PI/2;
+  const cl=addPlane(g,HX*2,HZ*2,bm(0xffffff,{map:hallCeilTex()}),0,HALL_H,0);cl.rotation.x=Math.PI/2;
+  /* 벽 뒷판(줄눈·받침 홈) + 타일 인스턴스 */
+  const back=hallPatch(new THREE.MeshStandardMaterial({color:0xaeaeab,roughness:.95,envMapIntensity:.1,toneMapped:false}));
+  addPlane(g,HZ*2,HALL_H,back,-HX,HALL_H/2,0,Math.PI/2);addPlane(g,HZ*2,HALL_H,back,HX,HALL_H/2,0,-Math.PI/2);
+  addPlane(g,HX*2,HALL_H,back,0,HALL_H/2,-HZ,0);addPlane(g,HX*2,HALL_H,back,0,HALL_H/2,HZ,Math.PI);
+  const bs=.012,tsh=rrPath(new THREE.Shape(),TL_W-2*bs,TL_H-2*bs,TL_W*ROUND-bs);
+  const tg=new THREE.ExtrudeGeometry(tsh,{depth:TL_D,bevelEnabled:true,bevelThickness:TL_BT,bevelSize:bs,bevelOffset:0,bevelSegments:3,curveSegments:6});
+  tg.translate(0,0,TL_BT);
+  const tileMat=hallPatch(new THREE.MeshStandardMaterial({color:0xf1f1ef,roughness:.5,metalness:0,envMapIntensity:.45,toneMapped:false}));
+  const nT=2*TL_COLS*TL_ROWS+2*TB_COLS*TL_ROWS,tI=new THREE.InstancedMesh(tg,tileMat,nT),dm=new THREE.Object3D(),rt=rng(5);let ti=0;
+  const put=(x,y,z,ry)=>{dm.position.set(x,y,z);dm.rotation.set(0,ry,0);dm.updateMatrix();tI.setMatrixAt(ti,dm.matrix);const v=.95+rt()*.05;tI.setColorAt(ti,new THREE.Color(v,v,v*.996));ti++};
+  for(let c=0;c<TL_COLS;c++)for(let r=0;r<TL_ROWS;r++){put(-HX+.002,tlY(r),tlZ(c),Math.PI/2);put(HX-.002,tlY(r),tlZ(c),-Math.PI/2)}
+  for(let c=0;c<TB_COLS;c++)for(let r=0;r<TL_ROWS;r++){put(tlXb(c),tlY(r),-HZ+.002,0);put(tlXb(c),tlY(r),HZ-.002,Math.PI)}
+  tI.frustumCulled=false;g.add(tI);
+  /* 카드 벽: 구역(카테고리)별 배치. 한 구역 = 2행, 열은 타일 칸 */
+  const cnt=k=>HIST.filter(h=>h.group===k).length,pc=Math.ceil(cnt('프리미엄')/2),gc=Math.ceil(cnt('범용')/2),tc=Math.ceil(cnt('제휴')/2);
+  const ZONES=[{g:'프리미엄',en:'PREMIUM',wall:-1,c0:1,cols:pc},{g:'범용',en:'GENERAL',wall:-1,c0:2+pc,cols:gc},{g:'제휴',en:'PARTNER',wall:1,c0:1,cols:tc}];
+  const cwid=CARD_W*WALL_S,chei=CARD_H*WALL_S,thk=CARD_TH*WALL_S,faceX=sx=>sx*(HX-TF);
+  R.hist=[];R.zones=ZONES;
+  const shP=[];
+  ZONES.forEach(Z=>{
+    const list=HIST.filter(h=>h.group===Z.g),sx=Z.wall,ry=-sx*Math.PI/2;
+    const colC=k=>Z.wall<0?Z.c0+k:Z.c0+Z.cols-1-k; /* 정면에서 왼쪽->오른쪽 읽는 순서 */
+    Z.zs=[];for(let k=0;k<Z.cols;k++)Z.zs.push(tlZ(colC(k)));
+    list.forEach((h,n)=>{
+      const row=Math.floor(n/Z.cols),col=n%Z.cols,z=tlZ(colC(col)),y=tlY(row===0?1:0);
+      const m=makePlate(getCardTex(histFile(h)),null,histFile(h));m.scale.setScalar(WALL_S);
+      const x=sx*(HX-TF-WALL_GAP-thk/2);
+      m.position.set(x,y,z);m.rotation.y=ry;g.add(m);
+      hv(m,V3(-sx,0,0));m.userData.hd=.07;m.userData.hs=.015;
+      m.userData.act=()=>openCard(m,h);R.items.push(m);R.hist.push(m);
+      shP.push([sx*(HX-TF-.0008),y-.014,z,ry]);
+    });
+    /* 구역 라벨(작게): 첫 칸 왼쪽 가장자리에 맞춤, 두 번째 줄 타일 위쪽 면 */
+    const w=Z.cols*TL_PX-.06,zl=Z.wall<0?tlZ(Z.c0)+TL_W/2-.04:tlZ(Z.c0+Z.cols-1)-TL_W/2+.04,zc=Z.wall<0?zl-w/2:zl+w/2;
+    const lb=addPlane(g,w,.3,basic(0xffffff,{map:signTex(w,.3,[[Z.en,.13,.125,'#111111',900],[Z.g+' · '+list.length+'종',.27,.085,'#666666',700]],{pad:0,max:2048}),transparent:true,toneMapped:false}),sx*(HX-TF-.001),tlY(2)-.4,zc,ry);lb.material.alphaTest=.01;
+    const gb=addPlane(g,.32,.012,basic(0x00ff00,{toneMapped:false}),sx*(HX-TF-.001),tlY(2)-.4-.19,Z.wall<0?zl-.16:zl+.16,ry);
+  });
+  /* 카드 접지 음영: 인스턴스 1회 그리기 */
+  {const sg=new THREE.PlaneGeometry(1,1),sm=new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false,toneMapped:false,opacity:.9}),sI=new THREE.InstancedMesh(sg,sm,shP.length),d2=new THREE.Object3D();
+    shP.forEach((p,i)=>{d2.position.set(p[0],p[1],p[2]);d2.rotation.set(0,p[3],0);d2.scale.set(cwid*1.2,chei*1.15,1);d2.updateMatrix();sI.setMatrixAt(i,d2.matrix)});
+    sI.frustumCulled=false;sI.renderOrder=1;g.add(sI);R.cardShadow=sI}
+  /* 뒷벽 타이틀: 좌우는 열 경계(줄눈)에 정렬, 글자는 타일 한 단(2번째 줄) 안에 앉힘 */
+  {const cols=10,w=cols*TL_PX-TL_GAP,k=200,cw2=Math.round(w*k),hm=TL_PY+.5,h2=Math.round(hm*k),c=mkCanvas(cw2,h2),x=c.getContext('2d');
+    x.font='700 100px '+TITLE;const m1=x.measureText('MAIN HALL').width,fs=100*cw2/m1;x.font='900 '+fs+'px '+TITLE;x.fillStyle='#111111';x.fillText('MAIN HALL',-fs*.02,(TL_PY-.21)*k);
+    x.font='600 '+Math.round(.2*k)+'px '+SANS;x.fillStyle='#666666';x.fillText('메인홀 · 현대카드 카드 전시',0,h2-.12*k);
+    const t=addPlane(g,w,hm,basic(0xffffff,{map:canvasTex(c),transparent:true,toneMapped:false}),tlXb(1)-TL_W/2+w/2,TL_Y0+TL_PY*3-hm/2,-HZ+TF+.001);t.material.alphaTest=.01}
+  /* 긴 흰 테이블(얇은 상판 + 슬랩 다리) + 정돈된 카드 배열 */
+  const mT=new THREE.MeshStandardMaterial({color:0xf6f6f4,roughness:.42,envMapIntensity:.35,toneMapped:false});
+  rbox(g,TABLE.w,TABLE.t,TABLE.l,mT,0,TABLE.y,0);
+  const lh=TABLE.y-TABLE.t/2;for(const sx of[-1,1])rbox(g,.05,lh,TABLE.l-1.6,mT,sx*(TABLE.w/2-.35),lh/2,0);
+  {const tsc=.27/CARD_W,topY=TABLE.y+TABLE.t/2,q=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
+    const groups=ZONES.map(Z=>HIST.filter(h=>h.group===Z.g)),totRows=groups.reduce((a,l)=>a+Math.ceil(l.length/4),0),span=(totRows-1)*.5+(groups.length-1)*.14;
+    let rowOff=0;
+    groups.forEach((list,gi)=>{list.forEach((h,n)=>{
+      const row=rowOff+Math.floor(n/4),col=n%4;
+      const m=makePlate(getCardTex(histFile(h)),null,histFile(h));m.scale.setScalar(tsc);
+      m.position.set((col-1.5)*.37,topY+CARD_TH*tsc/2+.0008,span/2-row*.5-gi*.14);m.quaternion.copy(q);g.add(m);hv(m,V3(0,1,0));
+      m.userData.act=()=>openCard(m,h);R.items.push(m)});rowOff+=Math.ceil(list.length/4)});}
+  /* 신규카드: 좌대 + 유리 케이스(얇은 상·하판, 가는 테두리) */
+  const px=NC_POS.x,pz=NC_POS.z;
+  rbox(g,1.4,1.0,1.4,mT,px,.5,pz);
+  const caseM=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.9,1.2),new THREE.MeshStandardMaterial({color:0xeef2f5,transparent:true,opacity:.13,roughness:.1,metalness:0,depthWrite:false,toneMapped:false}));
+  caseM.position.set(px,1.99,pz);g.add(caseM);
+  {const ce=new THREE.LineSegments(new THREE.EdgesGeometry(caseM.geometry),new THREE.LineBasicMaterial({color:0xb4b4b0,toneMapped:false}));ce.position.copy(caseM.position);g.add(ce)}
+  rbox(g,1.26,.04,1.26,mT,px,1.02,pz);rbox(g,1.26,.04,1.26,mT,px,2.96,pz);
+  const nc=makePlate(placeholderCardTex(),getCardTex('greencard_back.png'),'greencard_front.png');nc.position.set(px,1.99,pz);g.add(nc);
+  R.ncFront0=nc.userData.mats[0].map;
+  texLoader.load(NEW_CARD.front,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();nc.userData.mats[0].map=t;nc.userData.mats[0].needsUpdate=true;R.ncFront0=t;main.newReal=true},undefined,()=>{});
+  R.nc=nc;R.glass=caseM;
+  const open=()=>openNewCard();nc.userData.act=open;caseM.userData.act=open;R.items.push(nc,caseM);
+  const lc=mkCanvas(512,128),lx=lc.getContext('2d');lx.fillStyle='#111111';lx.font='700 54px '+TITLE;lx.fillText('NEW CARD',8,64);lx.font='500 30px '+SANS;lx.fillStyle='#666666';lx.fillText('신규카드 · '+NEW_CARD.name,8,112);
+  addPlane(g,1.2,.3,basic(0xffffff,{map:canvasTex(lc),transparent:true,toneMapped:false}),px,.5,pz+.702).material.alphaTest=.01;
+  /* 이동 지점: 입구 / 구역별(한 지점이 최대 5열) / 신규카드 */
+  addVp(R,'입구',[0,1.7,8.6],[0,2.4,-HZ]);
+  ZONES.forEach(Z=>{
+    const nch=Math.ceil(Z.cols/5),per=Math.ceil(Z.cols/nch);
+    for(let i=0;i<nch;i++){const ks=Z.zs.slice(i*per,(i+1)*per),zc=(ks[0]+ks[ks.length-1])/2,sx=Z.wall;
+      addVp(R,Z.g+(nch>1?' '+(i+1):''),[sx*(HX-3.8),1.7,zc],[sx*HX,1.95,zc])}
+  });
+  addVp(R,'신규카드',[0,1.7,-4.3],[0,1.95,pz]);
+  addHotspots(R,0x1a1a1a);
+  R.appear=null;
+  R.update=(dt,t)=>{
+    const dn=detail.obj===nc;
+    if(!dn)nc.rotation.y+=dt*.6;nc.position.y=1.99+Math.sin(t*1.2)*.03;
+    caseM.material.opacity+=((dn?.02:.13)-caseM.material.opacity)*Math.min(1,dt*8); /* 카드가 나올 때 유리를 투명하게 */
+    if(R.appear!==null){
+      R.appear+=dt;let done=true;
+      R.hist.forEach((m,i)=>{const u=m.userData,l=(R.appear-i*.03)/.45;
+        if(l<=0){m.visible=false;done=false;return}
+        m.visible=true;const k=easeOut3(Math.min(1,l));if(l<1)done=false;
+        m.position.copy(u.hb.p).addScaledVector(u.hv,-.2*(1-k));plateFade(m,k);
+        if(l>=1){u.noHover=false}});
+      R.cardShadow.visible=done;
+      if(done){R.appear=null;R.hist.forEach(m=>{m.position.copy(m.userData.hb.p);plateFade(m,1);m.visible=true;m.userData.noHover=false})}
+    }
+  };
+}
+buildMainHall();
+function startAppear(){
+  if(!main.hist||!main.hist.length)return;
+  main.appear=0;main.hist.forEach(m=>{m.visible=false;m.userData.noHover=true;plateFade(m,0)});
+}
+/* 카드 설명 패널: 카드명 -> 핵심 혜택 -> 상세 -> 연회비 + 자세히 보기. 텍스트는 cards.json 원문만 */
+const XBTN='<button class="x" data-x aria-label="닫기"><svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>';
+function openCard(m,h){
+  const af=h.annual_fee&&h.annual_fee.domestic?h.annual_fee.domestic:'';
+  const okB=b=>{const t=String(b).trim();return t&&!/[·,(\/]$/.test(t)&&(t.match(/\(/g)||[]).length===(t.match(/\)/g)||[]).length};
+  const bs=(h.key_benefits||[]).filter(okB).slice(0,2);
+  const bn=bs.map((b,i)=>`<p class="${i?'bn':'bn lead'}">${esc(b)}</p>`).join('');
+  openDetail(m,main,{dist:2.6,html:`${XBTN}<div class="grp">${esc(h.group)}</div><h2 class="nm">${esc(h.name_ko)}</h2>${bn}<p class="fee">연회비 ${esc(af)}</p><p class="src">출처 hyundaicard.com (2026-12-01)</p><div class="cta"><button class="go" data-url="${esc(h.detail_url||'')}">카드 자세히 보기</button></div>`});
+}
+/* 신규카드: 같은 패널 문법. 디자인 전환·앞뒤 뒤집기는 3D 카드 자체에 적용 */
+const DESIGNS=[['greencard_front.png','greencard_back.png'],['greencard_powder_front.png','greencard_powder_back.png'],['greencard_ombre_front.png','greencard_ombre_back.png']];
+function setNcDesign(i){
+  const nc=main.nc,[fm,bm,sm]=nc.userData.mats;
+  fm.map=i===0?main.ncFront0:getCardTex(DESIGNS[i][0]);bm.map=getCardTex(DESIGNS[i][1]);fm.needsUpdate=bm.needsUpdate=true;main.ncDesign=i;
+  cardInfo(DESIGNS[i][0]).then(inf=>{if(main.ncDesign!==i)return;nc.geometry=cardGeo(inf.r);sm.color.copy(sc3(inf.edge,.78))});
+  document.querySelectorAll('#side [data-d]').forEach((b,k)=>b.classList.toggle('ghost',k!==i));
+}
+function openNewCard(){
+  if(busy||detail.obj)return;
+  detail.flip=detail.flipTo=0;
+  openDetail(main.nc,main,{dist:2.6,html:`${XBTN}<div class="grp">NEW CARD</div><h2 class="nm">the Green Edition4</h2><p class="bn lead">My First Luxury</p><p class="bn">국내외 가맹점 1.5% M포인트 적립(전월 50만원 이상)</p><p class="bn">여행·해외·다이닝 5% M포인트 적립(전월 100만원 이상)</p><p class="bn">매년 15만원권 바우처</p><div class="dsg"><button data-d="0">Essential</button><button class="ghost" data-d="1">Powder</button><button class="ghost" data-d="2">Ombre</button><button class="ghost" data-flip>앞 / 뒤</button></div><p class="fee">연회비 200,000원</p><p class="src">출처 hyundaicard.com (2026-12-01 기준)</p><div class="cta"><button class="go" data-url="https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4">카드 자세히 보기</button></div>`});
+  setNcDesign(main.ncDesign||0);
+}
+function updateNewCardModal(){}
+function closeModals(){$('mConcert').classList.remove('on')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('pointerdown',e=>{if(e.target===m)closeModals()}));
+
+/* ================= 상영관 (진입하면 자동: 통로 이동 -> 착석 -> 커튼 -> 암전 -> 영상 루프) ================= */
+const CIN_H=8,SCR_W=10.4,SCR_H=SCR_W*9/16,SCR_Y=4.2,SCR_Z=-9.72;
+const TIER_H=.38,TIER_D=1.9,tierTop=i=>TIER_H*(i+1),tierZ=i=>-3+i*TIER_D;
+const cinema=defRoom('cinema','상영관',600,{bg:PALETTE.screening.bg,dark:true,fog:[0x050505,10,44]});
+cinema.seated=false;cinema.phase='idle';cinema.seq=0;cinema.curP=0;cinema.imm=false;cinema.sampT=0;
+let video=null,videoTex=null,videoReady=false,screenMat,screenTex,houseLights=[];
+/* 높이 캔버스 -> 노멀맵 */
+function normalTex(c,strength,rep){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,o=mkCanvas(W,H),ox=o.getContext('2d'),id=ox.createImageData(W,H);
+  const h=(x,y)=>d[(((y+H)%H)*W+((x+W)%W))*4]/255;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const dx=(h(x+1,y)-h(x-1,y))*strength,dy=(h(x,y+1)-h(x,y-1))*strength,l=Math.hypot(dx,dy,1),i=(y*W+x)*4;
+    id.data[i]=(-dx/l*.5+.5)*255;id.data[i+1]=(dy/l*.5+.5)*255;id.data[i+2]=(1/l*.5+.5)*255;id.data[i+3]=255;
+  }
+  ox.putImageData(id,0,0);const t=new THREE.CanvasTexture(o);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=4;return t;
+}
+function carpetTex(rep,seed=11){ /* 짙은 카펫: 거친 노이즈 */
+  const c=mkCanvas(256,256),x=c.getContext('2d'),r=rng(seed);x.fillStyle='#1d1517';x.fillRect(0,0,256,256);
+  const id=x.getImageData(0,0,256,256),d=id.data;
+  for(let p=0;p<d.length;p+=4){const n=(r()-.5)*34+(r()<.04?18:0);d[p]=clamp(d[p]+n,0,255);d[p+1]=clamp(d[p+1]+n*.8,0,255);d[p+2]=clamp(d[p+2]+n*.8,0,255)}
+  x.putImageData(id,0,0);
+  const m=new THREE.CanvasTexture(c);m.colorSpace=THREE.SRGBColorSpace;m.wrapS=m.wrapT=THREE.RepeatWrapping;m.repeat.set(rep[0],rep[1]);m.anisotropy=4;
+  return{map:m,normal:normalTex(c,2.2,rep)};
+}
+function ribTex(rep){ /* 검정 흡음 패널: 세로 리브(피치 .25m) */
+  const c=mkCanvas(512,64),x=c.getContext('2d'),m=mkCanvas(512,64),mx=m.getContext('2d');
+  const hid=x.createImageData(512,64),cid=mx.createImageData(512,64);
+  for(let j=0;j<64;j++)for(let i=0;i<512;i++){
+    const u=(i%64)/64,h=Math.pow(Math.sin(Math.PI*u),.8),k=(j*512+i)*4;
+    hid.data[k]=hid.data[k+1]=hid.data[k+2]=h*255;hid.data[k+3]=255;
+    const v=9+h*17;cid.data[k]=cid.data[k+1]=cid.data[k+2]=v;cid.data[k+3]=255;
+  }
+  x.putImageData(hid,0,0);mx.putImageData(cid,0,0);
+  const t=new THREE.CanvasTexture(m);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],1);t.anisotropy=4;
+  return{map:t,normal:normalTex(c,4,[rep[0],1])};
+}
+function drawScreenIdle(){const x=screenTex.image.getContext('2d');x.fillStyle='#020202';x.fillRect(0,0,64,36);screenTex.needsUpdate=true}
+function setScreen(mode){
+  if(mode==='video'&&videoTex){screenMat.map=videoTex}else{screenMat.map=screenTex}
+  screenMat.needsUpdate=true;
+}
+function ensureVideo(){
+  if(video)return;
+  video=document.createElement('video');video.playsInline=true;video.setAttribute('playsinline','');video.preload='auto';video.crossOrigin='anonymous';video.loop=true;
+  video.addEventListener('canplay',()=>{videoReady=true});
+  video.addEventListener('error',()=>{videoReady=false});
+  video.src=VIDEO_SRC;
+  videoTex=new THREE.VideoTexture(video);videoTex.colorSpace=THREE.SRGBColorSpace;
+}
+/* 방 진입 클릭(사용자 제스처) 안에서 먼저 play()를 호출해 소리 재생 권한을 확보. 소리 0으로 잠깐 돌렸다가 멈춤 */
+function primeVideo(){
+  ensureVideo();if(cinema.phase==='play')return;
+  video.volume=0;video.muted=false;
+  const p=video.play();
+  if(p&&p.then)p.then(()=>{if(cinema.phase!=='play'){video.pause();video.currentTime=0}}).catch(()=>{});
+}
+function buildScreening(){
+  const R=cinema,g=R.group,P=PALETTE.screening;
+  const car=carpetTex([10,12.5]),carS=carpetTex([8,1.2],5);
+  const floorM=new THREE.MeshStandardMaterial({color:0xffffff,map:car.map,normalMap:car.normal,normalScale:new THREE.Vector2(.8,.8),roughness:1,envMapIntensity:.08});
+  const stepM=new THREE.MeshStandardMaterial({color:0xffffff,map:carS.map,normalMap:carS.normal,roughness:1,envMapIntensity:.08});
+  const rib=(rx)=>{const r=ribTex([rx,1]);return new THREE.MeshStandardMaterial({color:0xffffff,map:r.map,normalMap:r.normal,normalScale:new THREE.Vector2(1,1),roughness:.85,envMapIntensity:.15})};
+  const blk=stdMat(0x060607,{roughness:.95}),dkM=stdMat(0x151517,{roughness:.5,metalness:.55,envMapIntensity:.3});
+  addPlane(g,16,20,floorM,0,0,0).rotation.x=-Math.PI/2;
+  addPlane(g,16,20,blk,0,CIN_H,0).rotation.x=Math.PI/2;
+  addPlane(g,20,CIN_H,rib(10),-8,CIN_H/2,0,Math.PI/2);addPlane(g,20,CIN_H,rib(10),8,CIN_H/2,0,-Math.PI/2);
+  addPlane(g,16,CIN_H,rib(8),0,CIN_H/2,10,Math.PI);addPlane(g,16,CIN_H,rib(8),0,CIN_H/2,-10);
+  /* 무대 + 스크린(16:9 그대로, 가장자리까지 영상) */
+  rbox(g,14,.9,3.2,stdMat(0x1a1a1d,{roughness:.7,envMapIntensity:.2}),0,.45,-8.1);
+  addBox(g,14,.03,.04,basic(0x6e5c48),0,.88,-6.48);
+  const sc=mkCanvas(64,36);screenTex=new THREE.CanvasTexture(sc);screenTex.colorSpace=THREE.SRGBColorSpace;
+  screenMat=basic(0xffffff,{map:screenTex,toneMapped:false});
+  addBox(g,SCR_W+.4,SCR_H+.4,.2,basic(0x000000),0,SCR_Y,SCR_Z-.13);
+  addPlane(g,SCR_W,SCR_H,screenMat,0,SCR_Y,SCR_Z);
+  drawScreenIdle();
+  /* 커튼: 벨벳(sheen), 가로 120분할 sin 주름(진폭 .08~.12, 하단 더 큼), 스크린 앞 z=-9.3 */
+  R.curtains=[];
+  const curM=new THREE.MeshPhysicalMaterial({color:0x7a1426,roughness:.9,sheen:1,sheenRoughness:.5,sheenColor:new THREE.Color(0xd8485c),side:THREE.DoubleSide,envMapIntensity:.15});
+  for(const sd of[-1,1]){
+    const CW=7,CH=7.05,cg=new THREE.PlaneGeometry(CW,CH,120,16);cg.translate(-sd*CW/2,0,0);
+    const p=cg.attributes.position;
+    for(let i=0;i<p.count;i++){const px=p.getX(i),py=p.getY(i),yn=(py+CH/2)/CH,amp=.08+.04*(1-yn);p.setZ(i,amp*Math.sin(px*Math.PI*2*2+.8*Math.sin(py*1.3)))}
+    cg.computeVertexNormals();
+    const cm=new THREE.Mesh(cg,curM);cm.position.set(sd*CW,.9+CH/2,-9.3);g.add(cm);R.curtains.push(cm);
+  }
+  /* 스피커 타워(둥근 모서리) */
+  for(const sx of[-6.6,6.6])rbox(g,.9,3.4,.8,dkM,sx,2.6,-8.5);
+  /* 천장: 가는 트러스 2줄 + 작은 다운라이트 */
+  const bars=[];for(const z of[-6.5,1])trussBars(bars,V3(-7.4,CIN_H-.3,z),V3(7.4,CIN_H-.3,z),.035,.32,.9);
+  flushBars(g,bars,stdMat(0x1a1b1e,{roughness:.55,metalness:.6,envMapIntensity:.25}));
+  const dl=[];for(let x=-6;x<=6;x+=3)for(let z=-8;z<=9;z+=4)dl.push([x,CIN_H-.01,z]);
+  instAt(g,new THREE.CircleGeometry(.07,16).rotateX(Math.PI/2),basic(0x6a5c4c),dl);
+  /* 계단식 객석 + 뒤쪽 통로 단(상단 1.52m) */
+  for(let i=0;i<4;i++){const h=tierTop(i);addBox(g,15.9,h,TIER_D,stepM,0,h/2,tierZ(i));addBox(g,15.9,.03,.05,basic(0x6e5c48),0,h+.003,tierZ(i)-.93)}
+  addBox(g,15.9,tierTop(3),6.35,stepM,0,tierTop(3)/2,6.825);
+  /* 좌석: 둥근 쿠션/등받이(약간 뒤로 기울임) + 벨벳 sheen, 중앙 통로 .94m, 인스턴싱 */
+  const seatM=new THREE.MeshPhysicalMaterial({color:0x8f1423,roughness:.9,metalness:0,sheen:1,sheenRoughness:.5,sheenColor:new THREE.Color(0xff6a6a),envMapIntensity:.25});
+  const aM=stdMat(0x202024,{roughness:.45,metalness:.6,envMapIntensity:.3});
+  const xs=[];for(let k=0;k<5;k++){xs.push(-(.75+.85*k),.75+.85*k)}xs.sort((a,b)=>a-b);
+  const n=xs.length*4,sCush=new THREE.InstancedMesh(new RoundedBoxGeometry(.56,.16,.52,4,.065),seatM,n),sBack=new THREE.InstancedMesh(new RoundedBoxGeometry(.56,.72,.13,4,.06),seatM,n);
+  const sBase=new THREE.InstancedMesh(new RoundedBoxGeometry(.12,.34,.36,3,.04),aM,n);
+  const aRail=new THREE.InstancedMesh(new RoundedBoxGeometry(.07,.07,.5,3,.03),aM,4*12),aPost=new THREE.InstancedMesh(new RoundedBoxGeometry(.05,.6,.07,3,.02),aM,4*12);
+  const shG=new THREE.PlaneGeometry(.74,.92).rotateX(-Math.PI/2),shI=new THREE.InstancedMesh(shG,basic(0x000000,{transparent:true,opacity:.4,depthWrite:false}),n);
+  const dm=new THREE.Object3D(),seatPos=[];let id=0,ai=0;
+  const put=(im,i,x,y,z,rx=0)=>{dm.position.set(x,y,z);dm.rotation.set(rx,0,0);dm.updateMatrix();im.setMatrixAt(i,dm.matrix)};
+  for(let i=0;i<4;i++){
+    const top=tierTop(i),z=tierZ(i);
+    for(const x of xs){
+      put(sCush,id,x,top+.42,z,-.05);put(sBack,id,x,top+.82,z+.31,.14);put(sBase,id,x,top+.17,z);put(shI,id,x,top+.006,z+.08);
+      seatPos.push(V3(x,top,z));id++;
+    }
+    const ax=[];for(let k=0;k<5;k++){ax.push((.75+.85*k)+.425,-((.75+.85*k)+.425))}
+    for(const x of ax){put(aRail,ai,x,top+.62,z);put(aPost,ai,x,top+.3,z-.12);ai++}
+  }
+  aRail.count=aPost.count=ai;
+  g.add(sCush,sBack,sBase,aRail,aPost,shI);R.seatPos=seatPos;
+  [sCush,sBack,sBase,aRail,aPost,shI].forEach(m=>m.frustumCulled=false);
+  /* 조명 3개: 환경광 + 객석 점광 + 스크린 앞 점광(대기 중엔 커튼 업라이트, 상영 중엔 영상 평균색 반사광) */
+  const amb=new THREE.AmbientLight(0xffffff,.22);g.add(amb);houseLights.push({l:amb,base:.22});
+  const hp=new THREE.PointLight(0xffffff,18,26,1.4);hp.position.set(0,6.6,-.5);g.add(hp);houseLights.push({l:hp,base:18});
+  const gl=new THREE.PointLight(0xE8506A,7,10,1.5);gl.position.set(0,2.6,-7.6);g.add(gl);R.glow=gl;R.glowBase=7;R.glowTarget=new THREE.Color(0xE8506A);R.glowI=7;
+  addVp(R,'입구',[0,tierTop(3)+1.7,8.5],[0,SCR_Y,-9.7],tierTop(3));
+  const sctx=mkCanvas(16,9).getContext('2d',{willReadFrequently:true});
+  R.update=(dt,t)=>{
+    if(R.phase==='play'&&video&&videoTex&&videoReady&&!video.paused){
+      videoTex.needsUpdate=true;
+      R.sampT-=dt;
+      if(R.sampT<=0){R.sampT=1;try{sctx.drawImage(video,0,0,16,9);const d=sctx.getImageData(0,0,16,9).data;let r=0,gg=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2]}const m=d.length/4*255,lum=(.2126*r+.7152*gg+.0722*b)/m;R.glowTarget.setRGB(r/m,gg/m,b/m,THREE.SRGBColorSpace);R.glowI=1.5+lum*9}catch(e){}}
+      const f=Math.min(1,dt*2.5);R.glow.color.lerp(R.glowTarget,f);R.glow.intensity+=(R.glowI-R.glow.intensity)*f;
+    }
+  };
+}
+buildScreening();
+/* 시선 FOV: 착석 시 스크린이 가로 약 88%(세로 90% 이내)를 채우도록 화면비에 맞춰 계산, 16:9 유지 */
+function seatFov(dz){
+  const asp=innerWidth/innerHeight,vh=Math.max(SCR_W/(.88*asp),SCR_H/.9);
+  return THREE.MathUtils.radToDeg(2*Math.atan(vh/2/dz));
+}
+function setCurtain(p){cinema.curP=p;cinema.curtains.forEach(c=>c.scale.x=1-.85*p)}
+let menuTimer=0;
+function menuAutoHide(){clearTimeout(menuTimer);document.body.classList.remove('menuoff');if(cinema.imm)menuTimer=setTimeout(()=>{if(cinema.imm)document.body.classList.add('menuoff')},3000)}
+function setImm(on){cinema.imm=on;document.body.classList.toggle('cflow',on);if(!on){clearTimeout(menuTimer);document.body.classList.remove('menuoff')}}
+addEventListener('pointermove',()=>{if(cinema.imm)menuAutoHide()});
+addEventListener('pointerdown',()=>{if(cinema.imm)menuAutoHide()});
+function cinemaReset(){
+  cinema.seq++;cinema.seated=false;cinema.phase='idle';setCurtain(0);
+  houseLights.forEach(h=>h.l.intensity=h.base);cinema.glow.color.set(0xE8506A);cinema.glow.intensity=cinema.glowBase;cinema.glowI=cinema.glowBase;
+  if(video){video.pause();try{video.currentTime=0}catch(e){}}
+  setScreen('idle');drawScreenIdle();setImm(false);$('snd').classList.add('hide');
+}
+function startPlay(){
+  setScreen('video');cinema.phase='play';cinema.sampT=0;ensureVideo();
+  video.loop=true;try{video.currentTime=0}catch(e){}
+  video.volume=1;video.muted=false;
+  const pr=video.play();
+  /* 소리 재생이 막히면 음소거로 시작하고 구석의 작은 스피커 아이콘만 표시 */
+  if(pr&&pr.catch)pr.catch(()=>{video.muted=true;video.play().then(()=>$('snd').classList.remove('hide')).catch(()=>{})});
+}
+$('snd').onclick=()=>{if(video){video.muted=false;video.volume=1}$('snd').classList.add('hide')};
+async function autoScreening(){
+  if(current!=='cinema'||cinema.phase==='seq'||cinema.phase==='play')return;
+  const my=++cinema.seq,alive=()=>cinema.seq===my&&current==='cinema';
+  const tw=(ms,fn,ez)=>tween(ms,k=>{if(alive())fn(k)},ez);
+  cinema.phase='seq';cinema.seated=false;ensureVideo();setImm(true);menuAutoHide();setScreen('idle');drawScreenIdle();
+  const off=cinema.offset,look=V3(off.x,SCR_Y,-9.7+off.z);
+  const eyeY=tierTop(1)+1.12,seatX=.75;
+  const W=[[0,tierTop(3)+1.7,8.5],[0,tierTop(3)+1.7,4.2],[0,tierTop(3)+1.62,tierZ(3)],[0,tierTop(2)+1.62,tierZ(2)],[0,tierTop(1)+1.62,tierZ(1)],[seatX,eyeY,tierZ(1)+.05]].map(p=>V3(p[0]+off.x,p[1],p[2]+off.z));
+  const curve=new THREE.CatmullRomCurve3(W,false,'catmullrom',.5);
+  rig.tFov=seatFov(W[5].distanceTo(V3(W[5].x,W[5].y,SCR_Z+off.z)));
+  const pt=V3(0,0,0);
+  await tw(3800,k=>{curve.getPointAt(k,pt);const a=poseFrom(pt,look);rig.pos.copy(pt);rig.yaw=a.yaw;rig.pitch=a.pitch;rig.tYaw=rig.tPitch=0},ease);
+  if(!alive())return;
+  cinema.seated=true;refreshHot(cinema);setChip();
+  await tw(300,()=>{},t=>t);if(!alive())return;
+  const eo=t=>1-(1-t)*(1-t);
+  await tw(2000,k=>setCurtain(k),ease);if(!alive())return;
+  const hb=houseLights.map(h=>h.l.intensity),gb=cinema.glow.intensity;
+  await tw(1000,k=>{houseLights.forEach((h,i)=>h.l.intensity=hb[i]*(1-k));cinema.glow.intensity=gb*(1-k)},eo);if(!alive())return;
+  startPlay();
+}
+function skipSeq(){
+  if(cinema.phase!=='seq'||current!=='cinema')return;
+  cinema.seq++;const off=cinema.offset;
+  setCurtain(1);houseLights.forEach(h=>h.l.intensity=0);cinema.glow.intensity=0;
+  const e=V3(.75+off.x,tierTop(1)+1.12,tierZ(1)+.05+off.z),look=V3(off.x,SCR_Y,-9.7+off.z),a=poseFrom(e,look);
+  rig.pos.copy(e);rig.yaw=a.yaw;rig.pitch=a.pitch;rig.tYaw=rig.tPitch=0;rig.tFov=seatFov(e.z-(SCR_Z+off.z)>0?e.z-(SCR_Z+off.z):9);
+  cinema.seated=true;startPlay();
+}
+
+/* ================= 뮤직라이브러리 (현대카드 뮤직 라이브러리 모티브) ================= */
+const music=defRoom('music','뮤직라이브러리',900,{bg:PALETTE.musicLib.bg,dark:true,fov:42,fog:[0x050505,8,40]});
+function lpCanvas(i){
+  const s=256,c=mkCanvas(s,s),x=c.getContext('2d'),r=rng(i*131+17);
+  const pal=[['#0f0f10','#ececea'],['#ecece8','#161616'],['#7a7a78','#e4e4e0'],['#262628','#b5b5b0'],['#d8d8d3','#4a4a4a'],['#171718','#8f8f8b'],['#bdbdb8','#202020']][Math.floor(r()*7)];
+  x.fillStyle=pal[0];x.fillRect(0,0,s,s);x.fillStyle=pal[1];x.strokeStyle=pal[1];x.lineWidth=6;
+  const p=i%8;
+  if(p===0){for(let k=1;k<6;k++){x.beginPath();x.arc(128,128,k*20,0,7);x.stroke()}}
+  else if(p===1){for(let k=0;k<9;k++)x.fillRect(20+k*26,20,(k%3+1)*7,216)}
+  else if(p===2){for(let a=0;a<7;a++)for(let b=0;b<7;b++){x.beginPath();x.arc(32+a*32,32+b*32,5+((a+b)%3)*3,0,7);x.fill()}}
+  else if(p===3){x.beginPath();x.arc(128,200,100,Math.PI,0);x.fill();x.fillRect(28,208,200,8)}
+  else if(p===4){x.save();x.translate(128,128);x.rotate(-.6);for(let k=-5;k<6;k++)x.fillRect(-200,k*26,400,k%2?6:14);x.restore()}
+  else if(p===5){for(let k=0;k<4;k++){x.beginPath();x.moveTo(30+k*50,220);x.lineTo(80+k*50,80+k*20);x.lineTo(130+k*50,220);x.closePath();k%2?x.stroke():x.fill()}}
+  else if(p===6){for(let k=0;k<5;k++){x.strokeRect(30+k*18,30+k*18,196-k*36,196-k*36)}}
+  else{for(let k=1;k<5;k++){x.beginPath();x.arc(30,30,k*50,0,Math.PI/2);x.stroke();x.beginPath();x.arc(226,226,k*50,Math.PI,Math.PI*1.5);x.stroke()}}
+  x.fillStyle=pal[1];x.font='700 22px '+TITLE;x.textAlign='left';
+  x.fillStyle=pal[0];x.fillRect(14,214,92,30);x.fillStyle=pal[1];x.fillText('LP '+pad2(i+1),20,238);
+  return c;
+}
+const GENRES=['JAZZ','SOUL','ROCK','ELECTRONIC','HIP-HOP'],DECADES=['1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'];
+function buildMusicLibrary(){
+  const R=music,g=R.group,P=PALETTE.musicLib;
+  const blk=stdMat(P.wall,{roughness:.8}),metal=stdMat(P.metal,{roughness:.55,metalness:.6,envMapIntensity:.4}),brassM=stdMat(P.brass,{roughness:.5,metalness:.6,envMapIntensity:.5});
+  const W=9,H=8.4,zb=-7.55;
+  addPlane(g,18,18,stdMat(0xffffff,{map:concreteTex(P.floor,[5,5],14,9),roughness:.75}),0,0,0).rotation.x=-Math.PI/2;
+  addPlane(g,18,18,blk,0,H,0).rotation.x=Math.PI/2;
+  addPlane(g,18,H,blk,0,H/2,-8);addPlane(g,18,H,blk,0,H/2,9,Math.PI);addPlane(g,18,H,blk,-W,H/2,0,Math.PI/2);addPlane(g,18,H,blk,W,H/2,0,-Math.PI/2);
+  /* LP 아카이브 벽: 세로 5 장르 x 가로 8 연대 */
+  const CW=1.8,CH=1.4,B0=.4,cx0=-6.3;
+  addBox(g,14.5,.4,.5,metal,0,.2,zb);
+  for(let i=0;i<=8;i++)addBox(g,.05,7.0,.45,metal,-7.2+i*CW,B0+3.5,zb);
+  for(let k=0;k<=10;k++)addBox(g,14.45,.05,.45,metal,0,B0+k*.7,zb);
+  const pals=[];for(let i=0;i<40;i++)pals.push(new THREE.MeshStandardMaterial({map:canvasTex(lpCanvas(i)),roughness:.7,emissive:0xffffff,emissiveMap:null,emissiveIntensity:0}));
+  pals.forEach(m=>{m.emissiveMap=m.map;m.emissiveIntensity=.1});
+  const jg=new THREE.PlaneGeometry(.6,.6);
+  const sp=new THREE.InstancedMesh(new THREE.BoxGeometry(.03,.56,.3),new THREE.MeshStandardMaterial({roughness:.8}),1600),rs=rng(77);
+  const spCol=[0x2a2a2c,0xd8d6cf,0x8a1c24,0x5f6165,0xc9a24b,0x2f4458,0xb9b6ae,0x101012];
+  const mm=new THREE.Matrix4();let si=0,ji=0;
+  for(let r=0;r<5;r++)for(let c=0;c<8;c++){
+    const cx=cx0+c*CW,base=B0+(4-r)*CH;
+    [-.55,.1].forEach((dx,j)=>{
+      const m=new THREE.Mesh(jg,pals[(r*8+c+j*13)%40]);
+      m.position.set(cx+dx,base+.025+.3+.01,zb+.1);m.rotation.x=-.05;g.add(m);
+      m.userData.genre=GENRES[r];m.userData.decade=DECADES[c];m.userData.n=((r*8+c+j*13)%40)+1;
+      ji++;
+    });
+    for(let k=0;k<10;k++){mm.makeTranslation(cx+.5+k*.032,base+.025+.28,zb+.02);sp.setMatrixAt(si,mm);sp.setColorAt(si,new THREE.Color(spCol[Math.floor(rs()*8)]));si++}
+    for(let k=0;k<27;k++){mm.makeTranslation(cx-.84+k*.0625,base+.7+.025+.28,zb+.02);sp.setMatrixAt(si,mm);sp.setColorAt(si,new THREE.Color(spCol[Math.floor(rs()*8)]));si++}
+  }
+  sp.count=si;sp.frustumCulled=false;g.add(sp);
+  /* 사인: 연대(가로) / 장르(세로), 황동 */
+  DECADES.forEach((d,c)=>{const s=addPlane(g,1.2,.3,basic(0xffffff,{map:signTex(1.2,.3,[[d,.23,.2,'#b08d57',900]],{pad:.02}),transparent:true}),cx0+c*CW,7.6,-7.97);s.material.alphaTest=.01});
+  GENRES.forEach((n,r)=>{const s=addPlane(g,1.5,.4,basic(0xffffff,{map:signTex(1.5,.4,[[n,.28,.2,'#b08d57',900]],{pad:.02}),transparent:true}),-8.1,B0+(4-r)*CH+.7,-7.97);s.material.alphaTest=.01});
+  addPlane(g,.03,7.0,basic(P.brass),-7.3,B0+3.5,-7.97);
+  roomSign(g,0,8.0,-7.97,0,'MUSIC LIBRARY','뮤직라이브러리 · 한남동','#b08d57',P.brass);
+  /* 양옆 벽 LP 서가(인스턴스) */
+  const sg=new THREE.InstancedMesh(new THREE.BoxGeometry(.3,.56,.03),new THREE.MeshStandardMaterial({roughness:.8}),2200),sm=new THREE.Matrix4();let gi=0;
+  for(const sx of[-1,1])for(let i=0;i<5;i++){
+    const y=.5+i*1.5;addBox(g,.4,.05,13.2,metal,sx*8.55,y,-.4);
+    for(let z=-6.8;z<5.9&&gi<2200;z+=.062){sm.makeTranslation(sx*8.58,y+.025+.28,z);sg.setMatrixAt(gi,sm);sg.setColorAt(gi,new THREE.Color(spCol[Math.floor(rs()*8)]));gi++}
+  }
+  sg.count=gi;sg.frustumCulled=false;g.add(sg);
+  /* 리스닝 바: 블랙 카운터 + 턴테이블 6대 + 스툴 */
+  rbox(g,12,1.0,.95,blk,0,.5,1.4);
+  addBox(g,12.1,.05,1.0,brassM,0,1.026,1.4);
+  R.tts=[];
+  const tbM=stdMat(0x2b2b2e,{roughness:.6,metalness:.4,envMapIntensity:.3}),dscM=stdMat(0x050505,{roughness:.5}),labM=stdMat(0xd8d8d4);
+  const stoolG=new THREE.CylinderGeometry(.22,.22,.1,16),legG=new THREE.CylinderGeometry(.03,.03,.5,8),hpG=new THREE.TorusGeometry(.09,.014,6,14,Math.PI);
+  for(let i=0;i<6;i++){
+    const x=-4.5+i*1.8;
+    addBox(g,.7,.07,.5,tbM,x,1.09,1.4);
+    const gp=new THREE.Group();gp.position.set(x-.04,1.14,1.4);
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.012,28),dscM),lab=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.014,16),labM);
+    addBox(gp,.01,.015,.05,basic(0x111111),0,.01,.1);
+    gp.add(disc,lab);g.add(gp);R.tts.push(gp);
+    const arm=addBox(g,.012,.012,.3,metal,x+.24,1.136,1.4);arm.rotation.y=.35;
+    const hp=new THREE.Mesh(hpG,metal);hp.position.set(x+.05,1.07,1.74);hp.rotation.x=-Math.PI/2;g.add(hp);
+    const st=new THREE.Mesh(stoolG,blk);st.position.set(x,.6,2.45);g.add(st);
+    const lg=new THREE.Mesh(legG,metal);lg.position.set(x,.3,2.45);g.add(lg);
+  }
+  /* 조명: 따뜻한 텅스텐(환경광 + 스팟 2 + 점광 1) */
+  g.add(new THREE.AmbientLight(0xffffff,.12));
+  g.add(new THREE.HemisphereLight(0xffffff,0x111111,.1));
+  for(const x of[-4,4]){const s=new THREE.SpotLight(0xffffff,55,18,1.0,.8,1.4);s.position.set(x,8,-1.5);s.target.position.set(x,3.6,-7.5);g.add(s,s.target)}
+  const bl=new THREE.PointLight(0xffffff,3,8,1.5);bl.position.set(0,2.6,1.8);g.add(bl);
+  buildAlbumRing(R);
+  addVp(R,'앨범 링',[0,1.75,RING.cz+1.6],[0,1.75,RING.cz-RING.r]);
+  addVp(R,'입구',[0,1.65,7.5],[0,3.6,-8]);
+  addVp(R,'아카이브',[0,2.4,.6],[0,3.8,-7.6]);
+  addVp(R,'턴테이블 바',[4.6,1.9,5.2],[-1.5,1.0,1.4]);
+  addHotspots(R,0xf2f2f0);
+  R.update=(dt)=>{R.tts.forEach((p,i)=>p.rotation.y-=dt*(1.5+i*.2));updateAlbumRing(dt)};
+}
+/* ---- 앨범 커버 링(가로 원통형 캐러셀): 리스닝 바와 아카이브 벽 사이 빈 공간. 링 반경+카드 반폭이 벽(z=-7.3)·바(z=0.9)에 닿지 않음 ---- */
+const RING={r:3.15,cz:-3.4,cy:1.75,size:1.12,N:16,pos:0,cards:[],loaded:0,fix:null};
+const MUS={st:'gate',cur:0,au:null,pool:{},mv:null,q:null,t:0,virt:false,maxT:15,gesture:false,seq:0};
+const musEl={g:$('musG'),t:$('musT'),a:$('musA'),fill:$('musFill'),n:$('musN'),go:$('musGo'),box:$('mus'),top:$('musTop')};
+function coverPlaceholder(i){const c=mkCanvas(64,64),x=c.getContext('2d');x.fillStyle='#1b1b1d';x.fillRect(0,0,64,64);x.fillStyle='#555';x.font='700 20px '+TITLE;x.textAlign='center';x.fillText(pad2(i+1),32,38);return canvasTex(c)}
+function loadCover(i){
+  const c=RING.cards[i];if(!c||c.req)return;c.req=true;
+  const im=new Image();
+  im.onload=()=>{ /* 512px 이하로 리사이즈(1:1 유지) 후 텍스처 */
+    const S=Math.min(512,im.naturalWidth,im.naturalHeight),cc=mkCanvas(S,S);cc.getContext('2d').drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,S,S);
+    const t=canvasTex(cc);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;
+    c.mesh.material.map.dispose();c.mesh.material.map=t;c.mesh.material.needsUpdate=true;RING.loaded++;
+  };
+  im.onerror=()=>console.warn('cover 로드 실패',TRACKS[i].cover);
+  im.src=TRACKS[i].cover;
+}
+function buildAlbumRing(R){
+  const N=RING.N=TRACKS.length;if(!N)return;
+  const g=new THREE.Group();g.position.set(0,RING.cy,RING.cz);R.group.add(g);RING.g=g;
+  const geo=rrGeo(RING.size,RING.size); /* 1:1, ROUND 라운드 */
+  TRACKS.forEach((t,i)=>{
+    const m=new THREE.Mesh(geo,basic(0xffffff,{map:coverPlaceholder(i),transparent:true,opacity:.7,side:THREE.DoubleSide,fog:false,toneMapped:false}));
+    g.add(m);RING.cards.push({mesh:m,req:false});
+    m.userData.act=()=>musClickCard(i);R.items.push(m);
+  });
+  /* 링 뒤 무광 검정 판(키컬러 없이 무채색): 벽 LP의 잔무늬 위에서 커버가 읽히도록. 카드 뒤 0.2m, 벽·서가와 0.5m 이상 떨어짐 */
+  const bd=new THREE.Mesh(rrGeo(7.2,2.1),basic(PALETTE.musicLib.ringBack,{transparent:true,opacity:PALETTE.musicLib.ringBackOpacity,depthWrite:false,fog:false}));bd.position.set(0,0,-RING.r-.2);g.add(bd);
+  placeRing();
+}
+function placeRing(){
+  const N=RING.N;
+  RING.cards.forEach((c,i)=>{
+    let d=i-RING.pos;d=((d+N/2)%N+N)%N-N/2; /* 정중앙 기준 부호 있는 칸 수 */
+    const phi=d*Math.PI*2/N,ad=Math.min(1,Math.abs(d));
+    c.mesh.position.set(Math.sin(phi)*RING.r,0,-Math.cos(phi)*RING.r);
+    c.mesh.rotation.y=-phi;
+    const vis=clamp(4-Math.abs(d),0,1); /* 중앙 ±3장만 보이고 그 밖은 서서히 사라짐 */
+    c.mesh.scale.setScalar(1-.15*ad);c.mesh.material.opacity=(1-(1-PALETTE.musicLib.ringDim)*ad)*vis;c.mesh.visible=vis>.01;
+    c.d=d;
+  });
+}
+function musAudio(i){
+  const n=RING.N,k=((i%n)+n)%n;
+  if(!MUS.pool[k]){const a=new Audio();a.preload='auto';a.src=TRACKS[k].audio;a.addEventListener('error',()=>{if(MUS.cur===k)MUS.virt=true});MUS.pool[k]=a}
+  return MUS.pool[k];
+}
+function musPreload(){ /* 현재 곡 앞뒤 1곡만 보관 */
+  const n=RING.N,keep=new Set([0,1,-1].map(o=>(MUS.cur+o+n)%n));
+  keep.forEach(k=>musAudio(k));
+  for(const k in MUS.pool)if(!keep.has(+k)){const a=MUS.pool[k];a.pause();a.removeAttribute('src');a.load();delete MUS.pool[k]}
+}
+function musInfo(){
+  const t=TRACKS[MUS.cur];if(!t)return;
+  musEl.g.textContent=t.genre+' · '+t.decade;musEl.t.textContent=t.title;
+  musEl.a.textContent=t.artist+' · '+t.album+' · '+t.year;
+  musEl.n.innerHTML='<b>'+pad2(MUS.cur+1)+'</b> / '+pad2(RING.N)+(MUS.st==='paused'?' · PAUSED':'');
+  [-3,-2,-1,0,1,2,3].forEach(o=>loadCover((MUS.cur+o+RING.N)%RING.N));
+}
+function musPlayCur(){
+  MUS.st='playing';MUS.t=0;MUS.virt=false;musPreload();musInfo();
+  const a=musAudio(MUS.cur);MUS.au=a;a.currentTime=0;a.volume=1;
+  const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{console.warn('audio play 실패',e&&e.name);MUS.virt=true});
+}
+function musStopAudio(){for(const k in MUS.pool)MUS.pool[k].pause()}
+function musRotateTo(target){
+  const n=RING.N;let d=target-RING.pos;d=((d+n/2)%n+n)%n-n/2;
+  if(Math.abs(d)<.001){musPlayCur();return}
+  musStopAudio();MUS.st='moving';MUS.cur=((target%n)+n)%n;MUS.seq++;
+  MUS.mv={from:RING.pos,d,el:0,ms:1200+Math.min(3,Math.abs(d)-1)*200*(Math.abs(d)>1?1:0)};
+  musInfo();musEl.fill.style.width='0%';
+}
+function musNext(){musRotateTo(Math.round(RING.pos)+1)}
+function musClickCard(i){
+  if(!MUS.gesture)return; /* 첫 클릭은 [클릭해서 듣기] */
+  if(MUS.st==='moving'){MUS.q=i;return} /* 이동 중 입력 큐 1개 */
+  if(i===MUS.cur){
+    if(MUS.st==='playing'){MUS.st='paused';if(MUS.au)MUS.au.pause();musInfo()}
+    else if(MUS.st==='paused'){MUS.st='playing';if(MUS.au&&!MUS.virt)MUS.au.play().catch(()=>{MUS.virt=true});musInfo()}
+    return;
+  }
+  musRotateTo(i);
+}
+function musEnter(){
+  if(!RING.N)return;
+  MUS.st='gate';MUS.gesture=false;MUS.q=null;MUS.mv=null;
+  RING.pos=MUS.cur;placeRing();musInfo();musEl.fill.style.width='0%';
+  musEl.go.classList.remove('hide');musEl.box.classList.add('on');musEl.top.classList.add('on');
+}
+function musLeave(){
+  musStopAudio();MUS.st='gate';MUS.mv=null;MUS.q=null;
+  musEl.box.classList.remove('on');musEl.top.classList.remove('on');
+}
+musEl.go.onclick=()=>{MUS.gesture=true;musEl.go.classList.add('hide');musPlayCur()};
+function updateAlbumRing(dt){
+  if(!RING.N)return;
+  if(MUS.mv){
+    const m=MUS.mv;m.el+=dt*1000;const k=Math.min(1,m.el/m.ms),e=ease(k);
+    RING.pos=m.from+m.d*e;placeRing();
+    if(k>=1){RING.pos=Math.round(RING.pos);MUS.mv=null;placeRing();
+      if(MUS.q!=null){const q=MUS.q;MUS.q=null;musRotateTo(q)}else musPlayCur()}
+    return;
+  }
+  if(MUS.st==='playing'){
+    const a=MUS.au;
+    if(MUS.virt||!a)MUS.t+=dt;else MUS.t=Math.max(MUS.t,a.currentTime||0);
+    const lim=Math.min(MUS.maxT,(a&&isFinite(a.duration)&&a.duration>0&&!MUS.virt)?a.duration:MUS.maxT);
+    if(a&&!MUS.virt)a.volume=clamp((lim-MUS.t)/1,0,1); /* 마지막 1초 페이드 */
+    musEl.fill.style.width=(clamp(MUS.t/MUS.maxT,0,1)*100)+'%';
+    if(MUS.t>=lim-.02||(a&&a.ended)){if(a)a.pause();musNext()}
+  }
+}
+
+buildMusicLibrary();
+
+/* ================= 슈퍼콘서트 (레퍼: 압도적 발광 오브젝트 + 점 같은 군중 + 방사형 빔) ================= */
+const concert=defRoom('concert','슈퍼콘서트',1200,{bg:PALETTE.superConcert.bg,dark:true,fov:72,fog:[0x050505,.012]});
+const concertImgs=[];
+const CON={cine:false,cineT:0,mix:0,tc:0,frames:[],beams:[],beamMats:[],focus:false};
+const CINE_SEC=8,CINE_Z0=26,CINE_DZ=32,CINE_PITCH=THREE.MathUtils.degToRad(12);
+const FLOOR_KEY=new THREE.Color(0x0f1f66);
+const COL_MONO=new THREE.Color(0xffffff),COL_KEY=new THREE.Color(KEY),SCR_MONO=new THREE.Color(0x1a1a1a);
+/* 액자 면: 연도·회차 숫자 타이포(실존 인물 사진 없음). 실제 사진이 들어갈 자리 */
+function concertCanvas(i,w,h,S=640){
+  const cw=w>=h?S:Math.round(S*w/h),ch=w>=h?Math.round(S*h/w):S;
+  const c=mkCanvas(cw,ch),x=c.getContext('2d');
+  x.fillStyle='#0d0d0d';x.fillRect(0,0,cw,ch);
+  x.strokeStyle='rgba(233,233,231,.35)';x.lineWidth=2;x.strokeRect(14,14,cw-28,ch-28);
+  x.textAlign='center';x.fillStyle='#e9e9e7';x.font='900 '+Math.round(cw*.5)+'px '+TITLE;x.fillText("'"+pad2(7+i),cw/2,ch*.56);
+  x.font='700 '+Math.round(cw*.045)+'px '+SANS;x.fillStyle='#8a8a8a';x.fillText('SUPER CONCERT '+pad2(i+1),cw/2,ch*.72);
+  x.fillStyle='#'+new THREE.Color(KEY).getHexString();x.fillRect(cw/2-cw*.06,ch*.78,cw*.12,4);
+  x.font='600 '+Math.round(cw*.032)+'px '+SANS;x.fillStyle='#666';x.fillText((2007+i)+' · PHOTO PLACEHOLDER',cw/2,ch*.9);
+  return c;
+}
+function buildSuperConcert(){
+  const R=concert,g=R.group,P=PALETTE.superConcert;
+  const HW=30,HH=34,ZB=-52,ZF=38;
+  /* 방: 60 x 90 x 34m. 숫자(25.5m)·스크린이 벽·천장에 닿지 않음 */
+  CON.floorMat=basic(0x2b2b2b);addPlane(g,60,90,CON.floorMat,0,0,-7).rotation.x=-Math.PI/2;
+  addPlane(g,60,90,basic(P.wall),0,HH,-7).rotation.x=Math.PI/2;
+  addPlane(g,60,HH,basic(P.wall),0,HH/2,ZB);addPlane(g,60,HH,basic(P.wall),0,HH/2,ZF,Math.PI);
+  addPlane(g,90,HH,basic(P.wall),-HW,HH/2,-7,Math.PI/2);addPlane(g,90,HH,basic(P.wall),HW,HH/2,-7,-Math.PI/2);
+  /* 스테이지 + 뒤 스크린 56x26m: 키컬러(KEY) 단색, 문구는 상단 가로 한 줄(숫자 위) */
+  addBox(g,36,1.5,12,basic(0x141414),0,.75,-40);
+  CON.scrMat=basic(KEY,{fog:false,toneMapped:false});
+  addPlane(g,56,32,CON.scrMat,0,16,-46);
+  const sc=mkCanvas(2048,128),sx=sc.getContext('2d');sx.fillStyle='#fff';sx.textAlign='center';sx.textBaseline='middle';sx.font='700 76px '+TITLE;
+  if('letterSpacing' in sx)sx.letterSpacing='14px';sx.fillText('SUPER CONCERT 2007–2026',1024,66);
+  addPlane(g,40,2.5,basic(0xffffff,{map:canvasTex(sc),transparent:true,fog:false,toneMapped:false,depthWrite:false}),0,29.4,-45.9);
+  /* 거대 숫자 28: 굵은 산세리프 텍스처 평면(2048) + 뒤로 0.02m씩 겹친 10장(두께감) */
+  const NH=22,NF=TITLE;
+  const nc=mkCanvas(2048,2048),nx=nc.getContext('2d');nx.font='700 1000px '+NF;
+  const mt=nx.measureText('28'),gw=mt.actualBoundingBoxLeft+mt.actualBoundingBoxRight,gh=mt.actualBoundingBoxAscent+mt.actualBoundingBoxDescent;
+  const fs=Math.min(1000*1900/gw,1000*1900/gh);nx.clearRect(0,0,2048,2048);nx.font='900 '+fs+'px '+NF;nx.textBaseline='alphabetic';nx.fillStyle='#fff';
+  const m2=nx.measureText('28'),gw2=m2.actualBoundingBoxLeft+m2.actualBoundingBoxRight,gh2=m2.actualBoundingBoxAscent+m2.actualBoundingBoxDescent;
+  nx.fillText('28',1024-gw2/2+m2.actualBoundingBoxLeft,1024+gh2/2-m2.actualBoundingBoxDescent);
+  /* 글자 경계에 맞춰 잘라 평면 비율 확정 */
+  const bw=Math.ceil(gw2)+8,bh=Math.ceil(gh2)+8,bx=Math.round(1024-bw/2),by=Math.round(1024-bh/2);
+  const nc2=mkCanvas(2048,Math.round(2048*bh/bw)),nx2=nc2.getContext('2d');nx2.drawImage(nc,bx,by,bw,bh,0,0,nc2.width,nc2.height);
+  const nTex=canvasTex(nc2);nTex.anisotropy=8;const NW=NH*bw/bh;
+  const nG=new THREE.Group();nG.position.set(0,2.4+NH/2,-40);g.add(nG);
+  CON.faceM=new THREE.MeshBasicMaterial({color:0xffffff,map:nTex,alphaTest:.5,toneMapped:false,fog:false});
+  const ng=new THREE.PlaneGeometry(NW,NH),nf=new THREE.Mesh(ng,CON.faceM);nf.renderOrder=5;nG.add(nf);
+  for(let k=1;k<=10;k++){const v=.62*(1-k/11)+.08,bm=new THREE.MeshBasicMaterial({color:new THREE.Color(v,v,v),map:nTex,alphaTest:.5,toneMapped:false,fog:false}),pl=new THREE.Mesh(ng,bm);pl.position.z=-.02*k;nG.add(pl)}
+  /* 객석: 사람 형태 실루엣(머리 구 + 어깨/몸통, 1.6~1.8m, 팔 든 형태 3종). 카메라 통로 |x|<6 비움, 무대 쪽 밀집 */
+  const mergeG=(parts)=>{const pos=[],nor=[],idx=[];let o=0;parts.forEach(pg=>{const P=pg.attributes.position,N=pg.attributes.normal;for(let i=0;i<P.count;i++){pos.push(P.getX(i),P.getY(i),P.getZ(i));nor.push(N.getX(i),N.getY(i),N.getZ(i))}const I=pg.index;for(let i=0;i<I.count;i++)idx.push(I.getX(i)+o);o+=P.count});
+    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setIndex(idx);return G};
+  const person=(arms)=>{const P=[];
+    const head=new THREE.SphereGeometry(.115,12,10);head.translate(0,1.6,0);P.push(head);
+    const body=new THREE.CylinderGeometry(.2,.17,1.25,10);body.translate(0,.78,0);P.push(body);
+    const sh=new THREE.CapsuleGeometry(.085,.3,3,8);sh.rotateZ(Math.PI/2);sh.translate(0,1.38,0);P.push(sh);
+    const arm=(sx)=>{const a=new THREE.CapsuleGeometry(.05,.55,3,6);a.rotateZ(sx*.25);a.translate(sx*.3,1.78,0);P.push(a)};
+    if(arms===1)arm(1);if(arms===2){arm(1);arm(-1)}
+    return mergeG(P)};
+  const outline=(gm)=>{const o=gm.clone(),p=o.attributes.position,n=o.attributes.normal;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)+n.getX(i)*.035,p.getY(i)+n.getY(i)*.035,p.getZ(i)+n.getZ(i)*.035);return o};
+  const cr=rng(28),mm=new THREE.Matrix4(),pq=new THREE.Quaternion(),cand=[];
+  for(let z=-33;z<=8;z+=.9)for(let x=-27;x<=27;x+=.75){
+    const ax=Math.abs(x);if(ax<6&&z>-24)continue;            /* 카메라 통로 6m 밖 */
+    const u=(z+33)/41,keep=.95-.7*u;if(cr()>keep)continue;       /* 무대 쪽 밀집 */
+    cand.push([x+(cr()-.5)*.35,z+(cr()-.5)*.35,cr()])}
+  const kinds=[0,1,2],bins=[[],[],[]];cand.forEach(c=>{const r=c[2];bins[r<.7?0:r<.88?1:2].push(c)});
+  const rimM=basic(0x262626,{side:THREE.BackSide}),bodyM=basic(0x000000);
+  kinds.forEach(kd=>{const gm=person(kd),arr=bins[kd],im=new THREE.InstancedMesh(gm,bodyM,arr.length),io=new THREE.InstancedMesh(outline(gm),rimM,arr.length);
+    arr.forEach((c,i)=>{const h=1.6+cr()*.2,sc=h/1.72;pq.setFromAxisAngle(V3(0,1,0),(cr()-.5)*.8);mm.compose(V3(c[0],0,c[1]),pq,V3(sc,sc,sc));im.setMatrixAt(i,mm);io.setMatrixAt(i,mm)});
+    im.frustumCulled=false;io.frustumCulled=false;g.add(io);g.add(im)});
+  /* 아카이브: 액자 20개, 좌우 아치형 2열(같은 모듈 반복) */
+  const fm=basic(0x3a3a3a);const FW=3.6,FH=4.6;
+  for(let i=0;i<20;i++){
+    const side=i<10?-1:1,u=(i%10)/9,z=10-u*38,x=side*(12+3*Math.sin(u*Math.PI)),y=4.4; /* 하단 2.1m: 군중 머리(1.7m) 위 */
+    const cvs=concertCanvas(i,FW,FH);concertImgs[i]=cvs;
+    const grp=new THREE.Group();grp.position.set(x,y,z);
+    rbox(grp,FW+.24,FH+.24,.12,fm,0,0,0);
+    const im=new THREE.Mesh(rrGeo(FW,FH),basic(0xd8d8d8,{map:canvasTex(cvs),toneMapped:false}));im.position.z=.07;grp.add(im);
+    addBox(grp,.12,y-FH/2-.1,.12,fm,0,-(FH/2+(y-FH/2-.1)/2),-.02);
+    grp.rotation.y=Math.atan2(0-x,(-6+(z+6)*.35)-z); /* 방 로컬 좌표 기준으로 중앙 통로를 향함(좌우 대칭) */
+    g.add(grp);
+    hv(im,V3(0,0,1));im.userData.hs=.06;im.userData.act=()=>focusFrame(i);R.items.push(im);
+    CON.frames.push({grp,im});
+  }
+  /* 빔: 길이 30m 단색 평면 10장 x 3겹(알파 .5/.25/.1), 한 점에서 부채꼴, Y축 빌보드, 사인 스윕 ±25°/6초 */
+  const bg=new THREE.PlaneGeometry(1,30);bg.translate(0,15,0);
+  const lay=[[.35,.5],[.9,.25],[1.8,.1]];
+  CON.beamMats=lay.map(l=>new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:l[1],blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  CON.bo=V3(0,1.7,-45.2); /* 숫자(z=-40) 뒤·아래 */
+  for(let i=0;i<10;i++){
+    const outer=new THREE.Group();outer.position.copy(CON.bo);const inner=new THREE.Group();outer.add(inner);
+    lay.forEach((l,k)=>{const m=new THREE.Mesh(bg,CON.beamMats[k]);m.scale.x=l[0];m.renderOrder=10+k;inner.add(m)});
+    g.add(outer);CON.beams.push({outer,inner,base:THREE.MathUtils.degToRad((i-4.5)*15.5),ph:i*.7});
+  }
+  addVp(R,'입구',[0,1.7,CINE_Z0],[0,1.7,-46]);
+  addVp(R,'무대 앞',[0,1.7,CINE_Z0-CINE_DZ],[0,1.7+Math.tan(CINE_PITCH)*40,CINE_Z0-CINE_DZ-40]);
+  addVp(R,'아카이브 좌',[0,1.7,-6],[-14.5,4.4,-6]);
+  addVp(R,'아카이브 우',[0,1.7,-16],[14.5,4.4,-16]);
+  addHotspots(R,0xe9e9e7);
+  R.update=(dt,t)=>{
+    CON.tc+=dt;
+    const target=Math.floor(CON.tc/12)%2,stp=dt/.8;CON.mix+=clamp(target-CON.mix,-stp,stp); /* 흑백 <-> 키컬러 2상태, 12초 간격 0.8초 전환 */
+        CON.beamMats.forEach(mt=>mt.color.copy(COL_MONO).lerp(COL_KEY,CON.mix));
+    CON.floorMat.color.setHex(0x2b2b2b).lerp(FLOOR_KEY,CON.mix);
+    CON.faceM.color.setScalar(.85+.15*Math.sin(t*Math.PI*2/4)); /* 4초 주기 0.7~1.0 숨쉬기(스트로브 없음) */
+    const cx=camera.position.x-R.offset.x,cz=camera.position.z-R.offset.z,yaw=Math.atan2(cx-CON.bo.x,cz-CON.bo.z);
+    CON.beams.forEach(b=>{b.outer.rotation.y=yaw;b.inner.rotation.z=b.base+Math.sin(t*Math.PI*2/6+b.ph)*THREE.MathUtils.degToRad(25)});
+    if(CON.cine){
+      CON.cineT+=dt;const r=clamp(CON.cineT/CINE_SEC,0,1),k=ease(r);
+      rig.pos.set(R.offset.x,1.7,CINE_Z0-CINE_DZ*k);rig.pitch=CINE_PITCH*k;rig.yaw=0;
+      if(r>=1)concertCineStop(true);
+    }
+  };
+}
+buildSuperConcert();
+function concertCineStart(){CON.cine=true;CON.cineT=0;$('btnCine').classList.remove('hide')}
+function concertCineStop(done){
+  if(CON.cine&&done!==undefined){concert.vpIndex=1;refreshHot(concert);if(current==='concert')setChip()}
+  CON.cine=false;$('btnCine').classList.add('hide');
+}
+function concertCineSkip(){
+  if(!CON.cine)return;const R=concert;
+  rig.pos.set(R.offset.x,1.7,CINE_Z0-CINE_DZ);rig.pitch=CINE_PITCH;rig.yaw=0;concertCineStop(true);
+}
+$('btnCine').onclick=concertCineSkip;
+async function focusFrame(i){
+  if(busy||detail.obj||CON.focus)return;
+  concertCineStop();CON.focus=true;
+  const R=concert,f=CON.frames[i],n=V3(0,0,1).applyQuaternion(f.grp.quaternion);
+  const look=f.grp.position.clone().add(R.offset),pos=look.clone().addScaledVector(n,1.8);pos.y=2.6;
+  const a=poseFrom(pos,look),p0=rig.pos.clone(),y0=rig.yaw,pi0=rig.pitch;let dy=a.yaw-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+  rig.tYaw=0;rig.tPitch=0;
+  await tween(700,k=>{rig.pos.lerpVectors(p0,pos,k);rig.yaw=y0+dy*k;rig.pitch=pi0+(a.pitch-pi0)*k},easeOut3);
+  CON.focus=false;openFrame(i);
+}
+let curFrame=0;
+function openFrame(i){
+  if(busy||detail.obj)return;
+  curFrame=i;$('mImg').src=concertImgs[i].toDataURL('image/png');$('mTitle').textContent='SUPER CONCERT '+pad2(i+1)+" · '"+pad2(7+i);$('mConcert').classList.add('on');
+}
+$('mDown').onclick=()=>{const a=document.createElement('a');a.href=concertImgs[curFrame].toDataURL('image/png');a.download='super_concert_'+pad2(curFrame+1)+'.png';document.body.appendChild(a);a.click();a.remove()};
+
+/* ================= 방 전환 (테서랙트 전개) ================= */
+const veil=$('veil');
+const veilTo=(v,ms)=>{const v0=parseFloat(veil.style.opacity||0);return tween(ms,k=>veil.style.opacity=v0+(v-v0)*k)};
+function enterHub(ex){
+  showRoom('hub');hub.ex=ex;rig.tFov=rig.fov=60;camera.fov=60;camera.updateProjectionMatrix();
+  setRig(V3(0,0,0),V3(0,0,-8));
+}
+async function goRoom(id,vi=0,direct=false){
+  if(OVL_IDS.includes(id))return openOvl(id);
+  if(ovl){closeOvl();if(id==='hub'){hlMenu('hub');setChip();return}}
+  if(busy)return;
+  if(id===current){ if(id!=='hub'){moveVp(ROOMS[id],0)} return }
+  busy=true;closeModals();hovObj=pressObj=null;
+  if(detail.obj){detail.dir=-1;detail.t=0;updateDetail(0);hideSide()}
+  if(current==='cinema'&&id!=='cinema')cinemaReset();
+  document.querySelectorAll('#menu button').forEach(b=>{b.classList.toggle('cur',b.dataset.room===id);b.classList.toggle('on',b.dataset.room===id)});
+  const from=current;
+  if(from!=='hub'){
+    await veilTo(1,140);
+    enterHub(1);
+    rig.pos.set(0,0,-5);
+    await veilTo(0,120);
+    if(id==='hub'){
+      await tween(700,k=>{hub.ex=1-k;rig.pos.z=-5*(1-k)});
+      hub.ex=0;current='hub';showRoom('hub');setChip();busy=false;return;
+    }
+    await tween(300,()=>{}); /* 정지 구간 */
+  }
+  const p=hub.portals[id].grp.position;
+  const s0=rig.pos.clone(),e0=V3(p.x*.9,p.y*.9,-6.6);
+  if(direct){veil.style.opacity=1}
+  else{if(from==='hub'){hub.ex=0;showRoom('hub')}
+  await tween(from==='hub'?900:500,(k,raw)=>{
+    hub.ex=from==='hub'?k:1;rig.pos.lerpVectors(s0,e0,k);
+    veil.style.opacity=raw>.78?(raw-.78)/.22:0;
+  });}
+  const R=ROOMS[id];
+  R.vpIndex=vi;showRoom(id);
+  const v=R.vps[vi];
+  setRig(v.pos,v.look);
+  refreshHot(R);setChip();
+  hub.ex=0;
+  await veilTo(0,250);
+  busy=false;
+}
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>goRoom(b.dataset.room));
+
+/* ================= 오버레이 방(상영관 이미지+영상 / 뮤직 / 슈퍼콘서트 모듈) ================= */
+const OVL_IDS=['main','cinema','music','concert'];let ovl=null,MM=null,MC=null,MK=null,ovlOk=false;
+const modsP=Promise.all([import('./modules/music.js').then(m=>MM=m),import('./modules/concert.js').then(m=>MC=m),import('./modules/hall.js').then(m=>MK=m)]).catch(e=>console.warn('모듈 로드 실패',e));
+const hlMenu=id=>document.querySelectorAll('#menu button').forEach(b=>{b.classList.toggle('cur',b.dataset.room===id);b.classList.toggle('on',b.dataset.room===id)});
+const OVL_NAME={main:'메인홀',cinema:'상영관',music:'뮤직라이브러리',concert:'슈퍼콘서트'};
+const CINE={W:2720,H:1536,x0:903,y0:316,x1:1797,y1:834,vx:.502,vy:.566};let CS=null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function rtween(ms,fn,ez){return new Promise(res=>{const t0=performance.now();const st=()=>{if(!CS||CS.dead){res(false);return}const k=Math.min(1,(performance.now()-t0)/ms);fn(ez?ez(k):k);k<1?requestAnimationFrame(st):res(true)};requestAnimationFrame(st)})}
+const eIOC=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function cineLayout(){
+  if(!CS)return;const vw=innerWidth,vh=innerHeight,s=Math.max(vw/CINE.W,vh/CINE.H),w=CINE.W*s,h=CINE.H*s,l=(vw-w)/2,t=(vh-h)/2;
+  Object.assign(CS.box.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});
+  const v=CS.v.style;v.left=CINE.x0/CINE.W*100+'%';v.top=CINE.y0/CINE.H*100+'%';v.width=(CINE.x1-CINE.x0)/CINE.W*100+'%';v.height=(CINE.y1-CINE.y0)/CINE.H*100+'%';
+  CS.geo={l,t,w,h,s,cx:l+(CINE.x0+CINE.x1)/2*s,cy:t+(CINE.y0+CINE.y1)/2*s,sw:(CINE.x1-CINE.x0)*s,sh:(CINE.y1-CINE.y0)*s};
+  CS.i3.style.transformOrigin=CINE.vx*100+'% '+CINE.vy*100+'%';
+  if(CS.glRs)CS.glRs();
+  cineApplyZoom();
+}
+const CINE_T0=1.0,CINE_T1=2.6,eIO3=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function cineCoverZ(){const g=CS.geo;return Math.max(innerWidth/g.sw,innerHeight/g.sh)*1.003}
+/* 스크린 사각형 r(박스 정규화)의 중심을 뷰포트 중심으로, 크기를 p(0..1)에 따라 1배 → cover로(로그 보간) */
+function cineXf(r,p){
+  const g=CS.geo,vw=innerWidth,vh=innerHeight,cx=g.l+(r[0]+r[2])/2*g.w,cy=g.t+(r[1]+r[3])/2*g.h,sw=(r[2]-r[0])*g.w,sh=(r[3]-r[1])*g.h;
+  const zc=Math.max(vw/sw,vh/sh)*1.003,z=Math.exp(p*Math.log(zc));
+  return {z,tx:cx+(vw/2-cx)*p-z*cx,ty:cy+(vh/2-cy)*p-z*cy};
+}
+function cineApplyZoom(){
+  if(!CS||!CS.geo)return;const r=CS.R||[CINE.x0/CINE.W,CINE.y0/CINE.H,CINE.x1/CINE.W,CINE.y1/CINE.H],f=cineXf(r,CS.p||0);
+  CS.stage.style.transformOrigin='0 0';
+  CS.stage.style.transform='translate('+f.tx+'px,'+f.ty+'px) scale('+f.z+')';
+}
+function cineStart(){
+  cineStop();
+  const L=document.createElement('div');L.id='cineL';
+  L.innerHTML='<div id="cineStage"><div id="cineBox"><img class="c3" src="assets/cinema/cine3.jpg" alt=""><img class="c2" src="assets/cinema/cine2.jpg" alt=""><img class="c1" src="assets/cinema/cine1.jpg" alt=""><video playsinline loop preload="auto"></video><video class="dolly" playsinline muted preload="auto" src="assets/video/cine_dolly.mp4" style="left:0;top:0;width:100%;height:100%;opacity:1;object-fit:fill"></video><canvas class="cmask" style="display:none"></canvas><i class="dim"></i></div></div><button id="cineSnd" aria-label="sound"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>';
+  document.body.appendChild(L);
+  const q=sel=>L.querySelector(sel);
+  const S=CS={dead:false,L,stage:q('#cineStage'),box:q('#cineBox'),i3:q('.c3'),i2:q('.c2'),i1:q('.c1'),v:q('video'),dv:q('.dolly'),cv:q('canvas.cmask'),dim:q('.dim'),snd:q('#cineSnd'),z:1,k:0,started:false};
+  S.v.loop=true;S.v.src='assets/video/greencard_launch.mp4';
+  S.snd.onclick=()=>{S.v.muted=false;S.snd.classList.remove('show')};
+  /* 클릭 제스처 안에서 play() 선호출(소리 권한 확보) 후 정지 */
+  S.v.volume=0;S.v.muted=false;
+  const pp=S.v.play();if(pp&&pp.then)pp.then(()=>{if(!S.started){S.v.pause();S.v.currentTime=0}}).catch(()=>{S.v.muted=true});
+  S.onR=()=>cineLayout();addEventListener('resize',S.onR);
+  setImm(true);menuAutoHide();cineLayout();requestAnimationFrame(()=>L.classList.add('on'));
+  cineSeq(S);
+}
+/* 스크린 사각형 R(t) = dolly 영상(1284x724) 기준 정규화 [t초,x0,y0,x1,y1] — 프레임 실측(흰 스크린 최대 연결영역) + 보간, 끝은 cine1 사각형으로 수렴 */
+const CINE_R=[[0,.39,.2601,.6035,.4791],[.167,.3884,.2597,.6051,.4818],[.333,.3868,.259,.6067,.4846],[.5,.385,.2581,.6085,.4874],[.667,.3831,.257,.6104,.4902],[.833,.3811,.2557,.6124,.4929],[1,.379,.2542,.6145,.4957],[1.167,.3768,.2525,.6167,.4985],[1.333,.3745,.2506,.619,.5013],[1.5,.3722,.2487,.6213,.504],[1.667,.3698,.2466,.6236,.5068],[1.833,.3674,.2444,.6259,.5094],[2,.365,.2421,.6282,.512],[2.167,.3626,.2397,.6305,.5145],[2.333,.3602,.2373,.6328,.5169],[2.5,.3578,.2349,.6351,.5192],[2.667,.3555,.2325,.6373,.5214],[2.833,.3532,.23,.6395,.5236],[3,.351,.2276,.6416,.5256],[3.167,.3488,.2252,.6437,.5276],[3.333,.3467,.2229,.6457,.5295],[3.5,.3446,.2206,.6477,.5314],[3.667,.3427,.2184,.6496,.5331],[3.833,.3408,.2163,.6513,.5348],[4,.339,.2144,.653,.5363],[4.167,.3374,.2125,.6546,.5378],[4.333,.3358,.2109,.656,.5392],[4.5,.3344,.2094,.6573,.5406],[4.667,.3328,.2075,.659,.5421],[4.833,.332,.2061,.6603,.543],[5,.332,.2057,.6607,.543],[5.04,.332,.2057,.6607,.543]];
+function cineR(t){const T=CINE_R;if(t<=T[0][0])return T[0].slice(1);for(let i=1;i<T.length;i++){if(t<=T[i][0]){const a=T[i-1],b=T[i],k=(t-a[0])/(b[0]-a[0]);return [1,2,3,4].map(j=>a[j]+(b[j]-a[j])*k)}}return T[T.length-1].slice(1)}
+/* dolly 영상의 밝은 무채색 영역(스크린)을 마스크로 그린카드 영상을 합성하는 WebGL 캔버스. 실패 시 false */
+function cineGL(S){
+  try{
+    const cv=S.cv,gl=cv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false});if(!gl)return false;
+    const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+    const pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D D,G;uniform vec4 R;uniform float ga,gon;'
+      +'void main(){vec4 d=texture2D(D,u);float mx=max(d.r,max(d.g,d.b)),mn=min(d.r,min(d.g,d.b));float lum=dot(d.rgb,vec3(.299,.587,.114)),sat=(mx-mn)/max(mx,.001);'
+      +'float m=smoothstep(.62,.82,lum)*(1.-smoothstep(.10,.25,sat));'
+      +'vec2 e=vec2(.004,.007);vec2 a=smoothstep(R.xy-e,R.xy+e,u),b=1.-smoothstep(R.zw-e,R.zw+e,u);m*=a.x*a.y*b.x*b.y*gon;'
+      +'vec2 q=(u-R.xy)/(R.zw-R.xy);float ra=(R.z-R.x)*1284./((R.w-R.y)*724.);'
+      +'if(ga>ra)q.x=(q.x-.5)*ra/ga+.5;else q.y=(q.y-.5)*ga/ra+.5;'
+      +'vec3 g=texture2D(G,clamp(q,0.,1.)).rgb*(.82+.18*lum);'
+      +'gl_FragColor=vec4(mix(d.rgb,g,m),1.);}'));
+    gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');
+    gl.useProgram(pr);
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const mk=unit=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));return t};
+    const tD=mk(0),tG=mk(1);
+    gl.uniform1i(gl.getUniformLocation(pr,'D'),0);gl.uniform1i(gl.getUniformLocation(pr,'G'),1);
+    const uR=gl.getUniformLocation(pr,'R'),uGa=gl.getUniformLocation(pr,'ga'),uGon=gl.getUniformLocation(pr,'gon');
+    const dv=S.dv,gv=S.v;let dT=0,dNew=true,dHave=false,raf=0,vcb=0,live=true;
+    const rs=()=>{const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(2,Math.round(Math.min(S.geo.w*Math.max(dpr,1)*cineCoverZ(),3840))),h=Math.max(2,Math.round(w*S.geo.h/S.geo.w));
+      if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,cv.width,cv.height)};
+    const draw=()=>{
+      if(!live)return;
+      if(dv.readyState>=2&&(dNew||!dHave)){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tD);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,dv);dHave=true}catch(e){}dNew=false}
+      let gon=0;
+      if(gv.readyState>=2&&gv.videoWidth){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tG);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gv);gon=1}catch(e){}}
+      const tt=S.vt!==undefined?S.vt:dv.currentTime,r=cineR(tt);
+      S.R=r;S.p=eIO3(Math.min(1,Math.max(0,(tt-CINE_T0)/(CINE_T1-CINE_T0))));cineApplyZoom();
+      gl.uniform4f(uR,r[0],r[1],r[2],r[3]);gl.uniform1f(uGa,gv.videoWidth?gv.videoWidth/gv.videoHeight:16/9);gl.uniform1f(uGon,gon&&dHave?1:0);
+      if(dHave)gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+    const loop=()=>{if(!live)return;draw();raf=requestAnimationFrame(loop)};
+    const onV=(now,md)=>{if(!live)return;S.vt=md.mediaTime;dNew=true;vcb=dv.requestVideoFrameCallback(onV)};
+    S.glStart=()=>{rs();cv.style.display='block';if(dv.requestVideoFrameCallback)vcb=dv.requestVideoFrameCallback(onV);else{const t=()=>{if(!live||S.frozen)return;S.vt=undefined;dNew=true;setTimeout(t,16)};t()}loop()};
+    S.glRs=()=>{if(live)rs()};
+    S.glFreeze=()=>{/* 마지막 프레임 유지: 영상 콜백 중지, 렌더는 계속 */try{if(vcb&&dv.cancelVideoFrameCallback)dv.cancelVideoFrameCallback(vcb)}catch(e){}vcb=0;dNew=true;S.frozen=true;S.vt=5.04};
+    S.glStop=()=>{live=false;cancelAnimationFrame(raf);try{if(vcb&&dv.cancelVideoFrameCallback)dv.cancelVideoFrameCallback(vcb)}catch(e){}
+      try{gl.deleteTexture(tD);gl.deleteTexture(tG);gl.deleteBuffer(buf);gl.deleteProgram(pr);const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){}
+      cv.style.display='none';S.glStart=S.glRs=S.glFreeze=S.glStop=null};
+    return true;
+  }catch(e){console.warn('cineGL 실패, 기존 연출로 대체',e);return false}
+}
+async function cineSeq(S){
+  const imgs=[S.i3,S.i2,S.i1];await Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):0));if(S.dead)return;
+  await wait(250);if(S.dead)return;
+  /* a 달리 인 + 커튼 열림(생성 영상 5초). 커튼 틈(흰 스크린)에 그린카드 영상이 동시에 상영 */
+  const dv=S.dv;dv.muted=true;
+  const useGL=cineGL(S);
+  dv.style.opacity=useGL?0:1;
+  const startGreen=()=>{
+    S.started=true;S.v.currentTime=0;S.v.volume=1;
+    const pl=S.v.play();if(pl&&pl.catch)pl.catch(()=>{S.v.muted=true;S.snd.classList.add('show');S.v.play().catch(()=>{})});
+    if(S.v.muted)S.snd.classList.add('show')};
+  const ok=await new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v)};
+    dv.onended=()=>fin(true);dv.onerror=()=>fin(false);
+    const pr=dv.play();
+    if(pr&&pr.then)pr.then(()=>{if(useGL){S.glStart();startGreen()}}).catch(()=>fin(false));
+    else if(useGL){S.glStart();startGreen()}
+    setTimeout(()=>fin(true),6500)});
+  if(S.dead)return;
+  S.i1.style.opacity=1;S.i3.style.opacity=0;
+  if(useGL&&S.glFreeze&&ok){
+    /* 같은 프레임·같은 영상 시간으로 끊김 없이 전환: S.v는 계속 재생(currentTime 불변), 캔버스만 페이드아웃 */
+    S.glFreeze();S.v.style.opacity=1;
+    /* 이미 풀화면: 확대 추가 없음. 같은 transform 위에서 캔버스만 페이드아웃 */
+    S.R=null;S.p=1;cineApplyZoom();
+    if(!await rtween(260,k=>{S.cv.style.opacity=1-k}))return;
+    S.glStop&&S.glStop();dv.style.display='none';
+  }else{
+    if(S.glStop)S.glStop();
+    dv.style.opacity=0;
+    if(!S.started)startGreen();
+    if(!await rtween(500,k=>{dv.style.opacity=1-k;S.v.style.opacity=k},eIOC))return;
+    dv.style.display='none';
+    if(!await cineFull(S))return;
+  }
+  S.i2.style.opacity=0;
+}
+/* 스크린을 화면 전체(cover)로 빠르게 확대 — 무대 전체 scale, 영상 재생 시간은 건드리지 않음 */
+function cineFull(S){
+  S.R=null;const p0=S.p||0;
+  return rtween(650,k=>{S.p=p0+(1-p0)*k;cineApplyZoom()},eIO3).then(r=>{if(r){S.p=1;cineApplyZoom()}return r})
+}
+function cineStop(){
+  if(!CS)return;const S=CS;CS=null;S.dead=true;removeEventListener('resize',S.onR);
+  try{S.glStop&&S.glStop()}catch(e){}
+  try{S.dv.pause();S.dv.removeAttribute('src');S.dv.load()}catch(e){}
+  try{S.v.pause();S.v.removeAttribute('src');S.v.load()}catch(e){}
+  S.L.remove();setImm(false);
+}
+function ovlGone(){ovl=null;document.body.classList.remove('ovl');hlMenu('hub');setChip()}
+function closeOvl(){
+  const o=ovl;if(!o)return;ovl=null;document.body.classList.remove('ovl');
+  if(o==='cinema')cineStop();
+  if(o==='main'&&MK)MK.closeHall();
+  if(o==='music'&&MM)MM.closeMusic();
+  if(o==='concert'&&MC)MC.closeConcert();
+}
+function openOvl(id){
+  if(busy||intro.on||ovl===id)return;
+  closeOvl();closeModals();hovObj=pressObj=null;
+  if(detail.obj){detail.dir=-1;detail.t=0;updateDetail(0);hideSide()}
+  if(current!=='hub'){showRoom('hub');enterHub(0)}
+  ovl=id;ovlOk=false;document.body.classList.add('ovl');document.body.dataset.ovl=id;hlMenu(id);$('chip').textContent=OVL_NAME[id];
+  if(id==='cinema')cineStart();
+  else if(id==='main'){if(MK){ovlOk=true;MK.openHall(document.body,{base:'.'})}else modsP.then(()=>{if(ovl==='main'&&MK){ovlOk=true;MK.openHall(document.body,{base:'.'})}})}
+  else if(id==='music'){if(MM){ovlOk=true;MM.openMusic(document.body,{base:'.'})}else modsP.then(()=>{if(ovl==='music'&&MM){ovlOk=true;MM.openMusic(document.body,{base:'.'})}})}
+  else{if(MC){ovlOk=true;MC.openConcert(document.body,{base:'.',src:'assets/video/superconcert28.mp4',intro:true})}else modsP.then(()=>{if(ovl==='concert'&&MC){ovlOk=true;MC.openConcert(document.body,{base:'.',src:'assets/video/superconcert28.mp4',intro:true})}})}
+}
+
+/* ================= 입력 ================= */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+let drag=null;
+function pick(e){
+  ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);
+  const R=ROOMS[current];const hits=ray.intersectObjects(R.items,false);
+  return hits.find(h=>h.object.visible&&isVis(h.object));
+}
+function isVis(o){while(o){if(!o.visible)return false;o=o.parent}return true}
+cv.addEventListener('pointerdown',e=>{drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false};{const h0=busy?null:pick(e);pressObj=h0&&h0.object.userData.hv?h0.object:null}cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{
+  if(drag){
+    const dx=e.clientX-drag.lx,dy=e.clientY-drag.ly;drag.lx=e.clientX;drag.ly=e.clientY;
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;
+    const k=.0042*(camera.fov/60);
+    rig.tYaw=clamp(rig.tYaw+dx*k,-LIM_YAW,LIM_YAW);rig.tPitch=clamp(rig.tPitch+dy*k,-LIM_PITCH,LIM_PITCH);
+    if(current==='hub')hub.boost+=Math.abs(dy)*.01;
+  }else if(!busy){
+    const h=pick(e);cv.style.cursor=h&&h.object.userData.act?'pointer':'grab';hovObj=(h&&h.object.userData.hv)?h.object:null;if(current==='hub')hub.hoverPanel=h&&h.object.userData.gp?h.object:null;
+    if(current==='hub')for(const k in hub.portals)hub.portals[k].hover=h&&h.object===hub.portals[k].mesh;
+  }
+});
+cv.addEventListener('pointerup',e=>{
+  const d=drag;drag=null;pressObj=null;cv.style.cursor='grab';if(!d||d.moved||busy)return;
+  if(detail.obj){closeDetail();return}
+  const h=pick(e);if(h&&h.object.userData.act)h.object.userData.act(h);
+});
+cv.addEventListener('wheel',e=>{
+  e.preventDefault();if(current==='cinema')return;
+  if(current==='hub')hub.boost=clamp(hub.boost+e.deltaY*.01,-4,8);
+  else rig.tFov=clamp(rig.tFov+e.deltaY*.03,current==='music'?36:40,current==='music'?50:75);
+},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(intro.on){introEnd();return}if(ovl==='cinema'){goRoom('hub');return}concertCineSkip();skipSeq();closeDetail();closeModals()}});
+
+/* ================= 공용 이미지/영상 프레임 ================= */
+const imgCache={};
+function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src}))}
+let vframeP=null;
+/* 상영 영상 정지 프레임: 비디오 텍스처 대신 미리 캔버스에 한 번 그려 둠. 실패하면 null */
+function videoFrame(){
+  if(vframeP)return vframeP;
+  vframeP=(async()=>{
+    
+    return await new Promise(res=>{
+      const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+      let done=false;const fin=c=>{if(done)return;done=true;v.removeAttribute('src');v.load();res(c)};
+      v.addEventListener('loadeddata',()=>{try{v.currentTime=Math.min(3,(v.duration||6)*.4)}catch(e){fin(null)}});
+      v.addEventListener('seeked',()=>{try{const c=mkCanvas(1280,720);c.getContext('2d').drawImage(v,0,0,1280,720);fin(c)}catch(e){fin(null)}});
+      v.addEventListener('error',()=>fin(null));setTimeout(()=>fin(null),5000);
+      v.src=VIDEO_SRC;v.load();
+    });
+  })();return vframeP;
+}
+function domColor(im){
+  const c=mkCanvas(24,24),x=c.getContext('2d');x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,w=0;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const s=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]),k=s*s/255+8;r+=d[i]*k;g+=d[i+1]*k;b+=d[i+2]*k;w+=k}
+  return w?[r/w,g/w,b/w]:[40,40,40];
+}
+const rgbHex=c=>'#'+c.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('');
+function drawCover(x,im,W,H,zoom=1,ox=0,oy=0){const iw=im.width||im.naturalWidth,ih=im.height||im.naturalHeight,s=Math.max(W/iw,H/ih)*zoom,w=iw*s,h=ih*s;x.drawImage(im,(W-w)/2+ox,(H-h)/2+oy,w,h)}
+function drawPlate(x,im,cx,cy,h,rot){const w=h*604/956;x.save();x.translate(cx,cy);x.rotate(rot);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
+
+/* 허브 포털: 방 대표 이미지(컬러는 여기서만). 라벨은 극소 크기 */
+function portalLabel(x,n){
+  x.font='700 22px '+TITLE;if('letterSpacing' in x)x.letterSpacing='3px';x.textAlign='left';
+  const t=n[3]+'  '+n[1],w=x.measureText(t).width+28,h=40,X=28,Y=647-28-h;
+  x.fillStyle='rgba(0,0,0,.62)';rrect(x,X,Y,w,h,Math.max(2,h*ROUND));x.fill();
+  x.fillStyle='#e9e9e7';x.fillText(t,X+14,Y+27);if('letterSpacing' in x)x.letterSpacing='0px';
+}
+async function paintPortals(){
+  const P=hub.pc,fin=id=>{portalLabel(P[id].x,P[id].n);P[id].tex.needsUpdate=true};
+  const [g,h1,h2]=await Promise.all([loadImg('assets/cards/greencard_front.png'),loadImg('assets/cards/'+histFile(HIST[0]||{file:''})),loadImg('assets/cards/'+histFile(HIST[Math.min(8,HIST.length-1)]||{file:''}))]);
+  {const {x}=P.main;x.fillStyle='#0b0b0b';x.fillRect(0,0,1024,647);
+    if(h1)drawPlate(x,h1,300,330,420,-.3);if(h2)drawPlate(x,h2,724,340,420,.3);if(g)drawPlate(x,g,512,323,500,0);fin('main')}
+  {const {x}=P.music;x.fillStyle='#0b0b0b';x.fillRect(0,0,1024,647);
+    const cs=await Promise.all([11,8,10].map(i=>TRACKS[i]?loadImg(TRACKS[i].cover):null));
+    cs.forEach((im,i)=>{if(im)x.drawImage(im,36+i*292,143,360,360)});fin('music')}
+  {const {x}=P.concert;x.fillStyle='#0b0b0b';x.fillRect(0,0,1024,647);
+    [0,5,10].forEach((k,i)=>{const c=concertImgs[k];if(!c)return;x.save();rrect(x,60+i*300,60,280,527,10);x.clip();drawCover(x,c,280,527,1,0,0);x.restore()});fin('concert')}
+  {const {x}=P.cinema;x.fillStyle='#0b0b0b';x.fillRect(0,0,1024,647);fin('cinema');
+    const vf=await videoFrame();if(vf){x.fillStyle='#0b0b0b';x.fillRect(0,0,1024,647);drawCover(x,vf,1024,647);fin('cinema')}}
+}
+
+/* ================= 인트로 (원본 영상 해부: 14.9초 고정 카메라·하드컷, OrthographicCamera 씬 + 2D 오버레이) ================= */
+const INTRO_HUB=5.3,INTRO_END=5.9,CUT0=99,CUTL=1.7;
+const intro={on:false,t:0,paused:false,I:null};
+const INTRO_TXT='HYUNDAI CARD SPACE';
+const e3o=t=>1-Math.pow(1-clamp(t,0,1),3),e4o=t=>1-Math.pow(1-clamp(t,0,1),4);
+function introMakeRT(w,h){const rt=new THREE.WebGLRenderTarget(w,h,{samples:4});rt.texture.colorSpace=THREE.SRGBColorSpace;return rt}
+function introLayout(){
+  const I=intro.I;if(!I)return;
+  const s=Math.min(innerHeight/1000,innerWidth/800),hw=innerWidth/s/2,hh=innerHeight/s/2,dpr=Math.min(devicePixelRatio||1,2);
+  I.s=s;I.dpr=dpr;
+  I.ortho.left=-hw;I.ortho.right=hw;I.ortho.top=hh;I.ortho.bottom=-hh;I.ortho.updateProjectionMatrix();
+  I.persp.aspect=innerWidth/innerHeight;I.persp.fov=2*Math.atan(hh/800)*180/Math.PI;I.persp.position.set(0,0,800);I.persp.updateProjectionMatrix();
+  I.fx.width=Math.round(innerWidth*dpr);I.fx.height=Math.round(innerHeight*dpr);
+}
+introLayoutFn=introLayout;
+function introRoomRT(id){
+  const R=ROOMS[id],rt=introMakeRT(360,920),cam=new THREE.PerspectiveCamera(id==='main'?58:50,360/920,.05,260);cam.rotation.order='YXZ';
+  const vp=id==='main'?R.vps[1]:{pos:V3(R.offset.x,3.35,6.2),look:V3(R.offset.x,3.7,-9.7)};
+  const a=poseFrom(vp.pos,vp.look);cam.position.copy(vp.pos);cam.rotation.set(a.pitch,a.yaw,0);cam.updateMatrixWorld();
+  const vis={};for(const k in ROOMS){vis[k]=ROOMS[k].group.visible;ROOMS[k].group.visible=(k===id)}
+  const sb=scene.background,sf=scene.fog;scene.background=new THREE.Color(R.bg);scene.fog=R.fog?(R.fog.length===2?new THREE.FogExp2(R.fog[0],R.fog[1]):new THREE.Fog(R.fog[0],R.fog[1],R.fog[2])):null;
+  renderer.setRenderTarget(rt);renderer.render(scene,cam);renderer.setRenderTarget(null);
+  scene.background=sb;scene.fog=sf;for(const k in ROOMS)ROOMS[k].group.visible=vis[k];
+  return rt;
+}
+function introBuild(){
+  const I={dis:[],cuts:null};intro.I=I;
+  I.scene=new THREE.Scene();I.bgc=new THREE.Color(0x000000);I.scene.background=I.bgc;
+  I.ortho=new THREE.OrthographicCamera(-400,400,500,-500,-50,50);I.persp=new THREE.PerspectiveCamera(30,1,10,4000);
+  I.fx=$('introFx');I.fxx=I.fx.getContext('2d');
+  introLayout();
+  /* 카드 더미: 4:5 무대 크기의 RT에 그려 라운드 사각 창으로 표시(수축 마스크) */
+  I.pileScene=new THREE.Scene();I.pileScene.background=new THREE.Color(0x000000);
+  I.pileCam=new THREE.OrthographicCamera(-400,400,500,-500,-50,50);
+  I.pileRT=introMakeRT(960,1200);I.dis.push(I.pileRT);
+  const pg=rrGeo(800,1000);I.dis.push(pg);
+  const pm=new THREE.MeshBasicMaterial({map:I.pileRT.texture,toneMapped:false});I.dis.push(pm);
+  I.pilePlane=new THREE.Mesh(pg,pm);I.pilePlane.visible=false;I.scene.add(I.pilePlane);
+  const cw=250,ch=cw*956/604,geo=new THREE.PlaneGeometry(cw,ch);I.dis.push(geo);
+  const N=28,rr=rng(404),order=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(rr()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  I.pile=[];
+  for(let i=0;i<N;i++){
+    const h=HIST[Math.floor(i*HIST.length/N)%Math.max(1,HIST.length)];if(!h)continue;
+    const mat=new THREE.MeshBasicMaterial({map:getCardTex(histFile(h)),transparent:true,alphaTest:.01,toneMapped:false});I.dis.push(mat);
+    const m=new THREE.Mesh(geo,mat),col=i%4,row=Math.floor(i/4),rank=order[i];
+    const ex=-300+col*200+(rr()-.5)*90,ey=-440+row*147+(rr()-.5)*80,an=rr()*Math.PI*2;
+    m.position.z=.001*(rank+1);m.visible=false;I.pileScene.add(m);
+    I.pile.push({m,ex,ey,sx:Math.cos(an)*1000,sy:Math.sin(an)*1000,r0:(rr()-.5)*10,r1:(rr()-.5)*1.3,delay:rank/N*.62});
+  }
+  const cm=new THREE.MeshBasicMaterial({map:getCardTex('greencard_front.png'),transparent:true,alphaTest:.01,toneMapped:false});I.dis.push(cm);
+  I.center=new THREE.Mesh(geo,cm);I.center.position.z=1;I.center.visible=false;I.pileScene.add(I.center);
+  /* 두 패널 컷 4개: 에셋 로드 후 구성 */
+  I.ready=(async()=>{if(1)return;
+    const cov=[11,8].map(i=>TRACKS[i]?loadImg(TRACKS[i].cover):null);
+    const [g,c1,c2,vf]=await Promise.all([loadImg('assets/cards/greencard_front.png'),cov[0],cov[1],videoFrame()]);
+    if(intro.I!==I)return;
+    const mk=(W,H,fn)=>{const c=mkCanvas(W,H),x=c.getContext('2d');fn(x,W,H);const t=canvasTex(c);I.dis.push(t);return t};
+    const gc=g?domColor(g):[30,107,80],bgGreen=rgbHex(gc);
+    const vivid=(rgb)=>{let [r,g,b]=rgb.map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}
+      const S=.85,L=.52,C=(1-Math.abs(2*L-1))*S,X=C*(1-Math.abs((h/60)%2-1)),m=L-C/2;let q=h<60?[C,X,0]:h<120?[X,C,0]:h<180?[0,C,X]:h<240?[0,X,C]:h<300?[X,0,C]:[C,0,X];return q.map(v=>(v+m)*255)};
+    const dA=c1?domColor(c1):[40,60,160],dB=c2?domColor(c2):dA,chroma=a=>Math.max(...a)-Math.min(...a),cc=vivid(chroma(dB)>chroma(dA)?dB:dA),bgCover=rgbHex(cc);
+    const T=[];
+    T.push({id:'main',bg:bgGreen,room:'main',ang:10,
+      L:mk(560,1400,(x,W,H)=>{x.fillStyle=bgGreen;x.fillRect(0,0,W,H);if(g)drawCover(x,g,W,H,1.12,0,-40)}),R:null});
+    T.push({id:'cinema',bg:'#000000',room:'cinema',ang:12,
+      L:mk(560,1400,(x,W,H)=>{x.fillStyle='#0b0b0b';x.fillRect(0,0,W,H);if(vf)drawCover(x,vf,W,H,1.05,-120,0)}),R:null});
+    T.push({id:'music',bg:bgCover,ang:9,sq:true,
+      L:mk(600,600,(x,W,H)=>{x.fillStyle='#111';x.fillRect(0,0,W,H);if(c1)x.drawImage(c1,0,0,W,H)}),
+      R:mk(600,600,(x,W,H)=>{x.fillStyle='#111';x.fillRect(0,0,W,H);if(c2)x.drawImage(c2,0,0,W,H)})});
+    const fr=(k)=>mk(560,1400,(x,W,H)=>{x.fillStyle='#2a2a2a';x.fillRect(0,0,W,H);x.drawImage(concertCanvas(k,392,1000,1400),22,22,W-44,H-44)});
+    T.push({id:'concert',bg:'#12100f',ang:11,L:fr(2),R:fr(5)});
+    I.cuts=T.map((d,i)=>{
+      const grp=new THREE.Group(),gap=34,w=d.sq?400:392,h=d.sq?400:1000;
+      const mkp=(map,rtroom,side)=>{const mat=new THREE.MeshBasicMaterial({map,toneMapped:false,side:THREE.DoubleSide});I.dis.push(mat);
+        const geom=rrGeo(w,h);I.dis.push(geom);const m=new THREE.Mesh(geom,mat);m.position.x=side*(w/2+gap/2);m.rotation.y=-side*THREE.MathUtils.degToRad(d.ang);grp.add(m);return {m,mat}};
+      const Lp=mkp(d.L,null,-1),Rp=mkp(d.R,null,1);
+      const gm=new THREE.MeshBasicMaterial({color:new THREE.Color(d.bg),toneMapped:false});I.dis.push(gm);
+      const gg=new THREE.PlaneGeometry(64,d.sq?110:150);I.dis.push(gg);const gr=new THREE.Mesh(gg,gm);gr.position.z=10;grp.add(gr);
+      grp.visible=false;I.scene.add(grp);
+      return {grp,d,Rp,Lp,done:false,w,h};
+    });
+  })();
+  introLayoutFn=introLayout;
+  return I;
+}
+function introPortalRect(){
+  const I=intro.I;applyCamera(0);camera.updateMatrixWorld();
+  const g=hub.portals.main.grp,w=2.7,h=2.7/CARD_AR;
+  const pr=(dx,dy)=>{const v=V3(g.position.x+dx,g.position.y+dy,g.position.z).project(camera);return[v.x*innerWidth/2,-v.y*innerHeight/2]};
+  const a=pr(-w/2,h/2),b=pr(w/2,-h/2),s=I.s;
+  return {cx:(a[0]+b[0])/2/s,cy:(a[1]+b[1])/2/s,w:(b[0]-a[0])/s,h:(b[1]-a[1])/s};
+}
+async function introStart(opt={}){
+  if(intro.on||busy)return;
+  closeOvl(); /* 열려 있는 방(메인홀·상영관·뮤직·콘서트)을 닫고 인트로 재생 */
+  intro.on=true;intro.t=0;intro.hold=0;intro.paused=!!opt.paused;
+  closeModals();hovObj=pressObj=null;
+  if(detail.obj){detail.dir=-1;detail.t=0;updateDetail(0);hideSide()}
+  if(current==='cinema')cinemaReset();
+  enterHub(0);setChip();
+  document.body.classList.add('introing');
+  $('introFx').style.display='block';$('skip').style.display='block';
+  const I=introBuild();I.portal=introPortalRect();
+}
+function introEnd(){
+  if(!intro.on)return;
+  intro.on=false;const I=intro.I;intro.I=null;
+  document.body.classList.remove('introing');
+  $('introFx').style.display='none';$('skip').style.display='none';
+  if(I){I.fxx.clearRect(0,0,I.fx.width,I.fx.height);I.dis.forEach(d=>d.dispose&&d.dispose());I.scene.clear();I.pileScene.clear();I.cuts=null;I.pile=null}
+  renderer.setRenderTarget(null);
+  try{localStorage.setItem('hcs_intro_seen','1')}catch(e){}
+  /* 인트로가 끝나면 허브를 거치지 않고 메인홀로 */
+  /* 인트로(카드가 덮이는 장면) 뒤에는 허브 진입 연출 없이 바로 메인홀 */
+  veil.style.opacity=1;busy=false;openOvl('main');veilTo(0,420);
+}
+async function introSeek(t){const I=intro.I;if(!I)return;await I.ready;intro.t=t}
+$('skip').onclick=()=>introEnd();
+$('introFx').addEventListener('pointerdown',()=>introEnd());
+
+function introRender(){
+  const I=intro.I,t=intro.t;if(!I)return;
+  let cam=I.ortho,bg='#000000';
+  I.pilePlane.visible=false;if(I.cuts)I.cuts.forEach(c=>c.grp.visible=false);
+  if(t>=2.6){
+    const c=clamp((t-2.6)/.5,0,1);I.center.visible=true;I.center.scale.setScalar((.88+.12*e3o(c))*300/250);
+    I.pile.forEach(p=>{const k=clamp((t-3.3-p.delay)/.55,0,1);p.m.visible=t>=3.3+p.delay;const e=e4o(k);
+      p.m.position.x=p.sx+(p.ex-p.sx)*e;p.m.position.y=-(p.sy+(p.ey-p.sy)*e);p.m.rotation.z=p.r0+(p.r1-p.r0)*e});
+    renderer.setRenderTarget(I.pileRT);renderer.render(I.pileScene,I.pileCam);renderer.setRenderTarget(null);
+    I.pilePlane.visible=true;const k=0;I.pilePlane.scale.setScalar(1-.28*k);
+  }else if(t>=CUT0&&t<CUT0+CUTL*4&&I.cuts){
+    const ci=Math.min(3,Math.floor((t-CUT0)/CUTL)),c=I.cuts[ci],u=((t-CUT0)-ci*CUTL)/CUTL;
+    bg=c.d.bg;cam=I.persp;
+    if(c.d.room&&!c.done){const rt=introRoomRT(c.d.room);I.dis.push(rt);c.Rp.mat.map=rt.texture;c.Rp.mat.toneMapped=true;c.Rp.mat.needsUpdate=true;c.done=true}
+    c.grp.visible=true;c.grp.scale.setScalar(1+.035*u);
+  }
+  I.bgc.set(bg);I.curBg=bg;
+  renderer.setRenderTarget(null);
+  renderer.render(I.scene,cam);
+  introDraw2D();
+}
+function introOutline(x,o){
+  const {cx,topY,w,sideLen,botP,gap,r}=o,l=cx-w/2,rt=cx+w/2,top=topY,bot=topY+sideLen;
+  x.lineWidth=o.lw;x.strokeStyle='rgba(255,255,255,'+o.a+')';x.lineJoin='round';x.beginPath();
+  if(botP<=0){x.moveTo(l,bot);x.lineTo(l,top+r);x.arcTo(l,top,l+r,top,r);x.lineTo(rt-r,top);x.arcTo(rt,top,rt,top+r,r);x.lineTo(rt,bot)}
+  else{
+    const gh=Math.max(0,gap)*w/2,inL=l+r+((cx-gh)-(l+r))*botP,inR=rt-r-((rt-r)-(cx+gh))*botP;
+    x.moveTo(inL,bot);x.lineTo(l+r,bot);x.arcTo(l,bot,l,bot-r,r);x.lineTo(l,top+r);x.arcTo(l,top,l+r,top,r);x.lineTo(rt-r,top);x.arcTo(rt,top,rt,top+r,r);x.lineTo(rt,bot-r);x.arcTo(rt,bot,rt-r,bot,r);x.lineTo(inR,bot);
+  }
+  x.stroke();
+}
+function introDraw2D(){
+  const I=intro.I;if(!I)return;const x=I.fxx,t=intro.t,s=I.s,dpr=I.dpr;
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,I.fx.width,I.fx.height);
+  {const a=t<5.0?0:t<INTRO_HUB?(t-5.0)/(INTRO_HUB-5.0):1-(t-INTRO_HUB)/(INTRO_END-INTRO_HUB);x.fillStyle='rgba(0,0,0,'+a+')';x.fillRect(0,0,I.fx.width,I.fx.height)}
+  x.setTransform(s*dpr,0,0,s*dpr,I.fx.width/2,I.fx.height/2);
+  x.font='700 30px '+TITLE;if('letterSpacing' in x)x.letterSpacing='3px';
+  const tw=x.measureText(INTRO_TXT).width,W0=Math.min(600,Math.round(tw+64)),Hc=W0*CARD_AR,hb=74,lw=3.5,r0=W0*ROUND;
+  let st=null;
+  if(t>=.12&&t<2.6){
+    st={cx:0,w:W0,sideLen:t<1.2?hb:hb+(Hc-hb)*e3o((t-1.2)/1.0),botP:t>2.2?e3o((t-2.2)/.35):0,gap:.11,r:r0,a:1,ta:clamp((t-.12)/.2,0,1)};
+  }else if(false){
+    let sl=Hc,bp=1;
+    if(t>=12.9&&t<13.25){bp=1-e3o((t-12.9)/.35)}
+    else if(t>=13.25){bp=0;sl=t<14?Hc+(hb-Hc)*ease((t-13.25)/.75):hb}
+    st={cx:0,w:W0,sideLen:sl,botP:bp,gap:.11,r:r0,a:1,ta:clamp((t-13.7)/.25,0,1)};
+  }else if(false){
+    const m=ease(clamp((t-14.1)/.8,0,1)),p=I.portal;
+    st={cx:p.cx*m,w:W0+(p.w-W0)*m,sideLen:hb+(p.h-hb)*m,botP:clamp((m-.4)/.5,0,1),gap:.11*(1-m),r:Math.min(W0+(p.w-W0)*m,hb+(p.h-hb)*m)*ROUND+ (1-m)*(r0-hb*ROUND),a:1-clamp((t-14.7)/.2,0,1),ta:1-clamp((t-14.1)/.15,0,1)};
+    st.cy=p.cy*m;
+  }
+  if(st){
+    const cy=st.cy||0,top=cy-st.sideLen/2;
+    st.r=Math.max(2,Math.min(st.r,st.w/2.2,st.sideLen/2.2));
+    introOutline(x,{cx:st.cx,topY:top,w:st.w,sideLen:st.sideLen,botP:st.botP,gap:st.gap,r:st.r,lw,a:st.a});
+    if(st.ta>0){x.fillStyle='rgba(255,255,255,'+st.ta*st.a+')';x.textAlign='center';x.fillText(INTRO_TXT,st.cx,top+46)}
+  }
+  /* 컷 라벨: 극단 위계(아주 작게) */
+  if(t>=CUT0&&t<CUT0+CUTL*4){
+    const ci=Math.min(3,Math.floor((t-CUT0)/CUTL)),C=CUTS_META[ci],bgc=new THREE.Color(I.curBg),lum=.2126*bgc.r+.7152*bgc.g+.0722*bgc.b;
+    x.fillStyle=lum>.35?'#0a0a0a':'#ffffff';x.textAlign='left';
+    x.font='700 13px '+TITLE;if('letterSpacing' in x)x.letterSpacing='3px';x.fillText(C[0],-400+32,500-52);
+    x.font='500 10px '+SANS;x.fillText(C[1],-400+32,500-34);
+    x.textAlign='right';x.fillText(pad2(ci+1)+' / 04',400-32,500-34);
+  }
+  if('letterSpacing' in x)x.letterSpacing='0px';
+}
+const CUTS_META=[['MAIN HALL','메인홀'],['SCREENING','상영관'],['MUSIC LIBRARY','뮤직라이브러리'],['SUPER CONCERT','슈퍼콘서트']];
+document.querySelector('#menu [data-intro]').onclick=()=>{if(!intro.on&&!busy)introStart()};
+
+/* ================= 루프 ================= */
+
+/* ===== 웨이파인딩 바 상태: 현재 방 강조 + 상대 방향 화살표 ===== */
+const WAY_ORDER=['hub','main','cinema','music','concert'];
+const WAY_ARW={up:'<path d="M12 21V4M5.5 10.5L12 4l6.5 6.5"/>',ne:'<path d="M5 19L19 5M8.5 5H19v10.5"/>',left:'<path d="M21 12H4M10.5 5.5L4 12l6.5 6.5"/>',right:'<path d="M3 12h17M13.5 5.5L20 12l-6.5 6.5"/>',down:'<path d="M12 3v17M5.5 13.5L12 20l6.5-6.5"/>'};
+let wayCur=null;
+function updateWay(){
+  const cur=ovl||current;if(cur===wayCur)return;wayCur=cur;
+  const ci=WAY_ORDER.indexOf(cur);
+  document.querySelectorAll('#menu .w[data-room]').forEach(b=>{
+    const id=b.dataset.room,i=WAY_ORDER.indexOf(id);
+    b.classList.toggle('cur',id===cur);
+    const dir=id===cur?'down':id==='hub'?'up':cur==='hub'?'ne':i<ci?'left':'right';
+    const a=b.querySelector('.ar');if(a)a.innerHTML=WAY_ARW[dir];b.dataset.dir=dir;
+  });
+}
+const clock=new THREE.Clock();let acc=0,fcount=0;
+let T=0;
+let SKIP_R=false;
+const FREEZE=new URLSearchParams(location.search).get('freeze')==='1';
+function frame(){if(FREEZE){setInterval(()=>stepFrame(0),150);return}stepFrame(Math.min(clock.getDelta(),.1));requestAnimationFrame(frame)}
+function stepFrame(dt){
+  T+=dt;const t=T;updateWay();
+  if(ovl==='main'&&ovlOk&&!document.querySelector('.hl'))ovlGone();
+  if(ovl==='music'&&ovlOk&&!document.querySelector('.mlib'))ovlGone();
+  if(ovl==='concert'&&ovlOk&&!document.querySelector('.hc-concert'))ovlGone();
+  stepTweens(dt);
+  if(intro.on){
+    if(!intro.paused)intro.t+=dt;
+    if(intro.t>=4.95&&!PRE.done&&(intro.hold=(intro.hold||0)+dt)<6){intro.t=4.95;introRender();return} /* 메인홀 프리로드가 끝날 때까지 페이드 직전 장면에서 대기(최대 6초) */
+    if(intro.t>=INTRO_HUB)introEnd();
+    else if(intro.t<INTRO_HUB){if(intro.t>INTRO_HUB+.1)document.body.classList.remove('introing');introRender();return}
+    else{if(intro.t>=INTRO_HUB+.1)document.body.classList.remove('introing');introDraw2D()}
+  }
+  ROOMS[current].update(dt,t);updateHover(dt);
+  if(current!=='hub'&&hub.group.visible)hub.update(dt,t);
+  applyCamera(dt);updateDetail(dt);updateNewCardModal(dt);
+  const R=ROOMS[current];
+  R.hot.forEach(h=>{if(h.visible)h.children[0].scale.setScalar(1+Math.sin(t*3)*.08)});
+  if(!SKIP_R)renderer.render(scene,camera);
+  acc+=dt;fcount++;
+  if(fcount>=90){const avg=acc/fcount;acc=0;fcount=0;
+    if(avg>.03&&PR>.75){PR-=.25;renderer.setPixelRatio(PR);resize()}
+    else if(avg<.012&&PR<PR_MAX){PR=Math.min(PR_MAX,PR+.25);renderer.setPixelRatio(PR);resize()}}
+}
+/* 메인홀 프리로드: 카드 PNG(실측 포함)·신규카드 디자인·모듈. 인트로가 도는 동안 병렬로 끝낸다 */
+const PRE={done:false};
+Promise.all([...HIST.map(h=>cardInfo(histFile(h))),...['greencard_front.png','greencard_back.png',...DESIGNS.flat()].map(f=>cardInfo(f)),modsP]).catch(()=>{}).then(()=>{PRE.done=true});
+enterHub(0);setChip();
+frame();
+setTimeout(()=>{const b=$('boot');if(!b)return;b.style.opacity=0;setTimeout(()=>b.remove(),800)},500);
+paintPortals();
+async function advanceAsync(sec){SKIP_R=true;for(let i=0;i<sec*30;i++){stepFrame(1/30);await new Promise(r=>setTimeout(r,0))}SKIP_R=false}
+{const q=new URLSearchParams(location.search);if(q.get('debug')!=='1')introStart();}
+if(new URLSearchParams(location.search).get('debug')==='1')window.__hc={introStart,introSeek,intro,autoScreening,skipSeq,setCurtain,CON,concertCineSkip,focusFrame,advanceAsync,async advance(sec){for(let i=0;i<sec*30;i++){stepFrame(1/30);await null;await null}},renderer,scene,camera,ROOMS,rig,goRoom,moveVp,openFrame,MUS,RING,TRACKS,musClickCard,hub,cinema,main,music,concert,detail,get current(){return current},get video(){return video},get busy(){return busy},
+  screen(o){const v=o.getWorldPosition(new THREE.Vector3()).project(camera);return[Math.round((v.x+1)/2*innerWidth),Math.round((1-v.y)/2*innerHeight),v.z]}};
+{const q=new URLSearchParams(location.search);
+if(q.get('debug')==='1'&&q.get('room')&&ROOMS[q.get('room')]){const id=q.get('room'),R=ROOMS[id];if(id!=='hub'){showRoom(id);R.vpIndex=+q.get('vp')||0;const v=R.vps[R.vpIndex];setRig(v.pos,v.look);refreshHot(R);setChip();$('boot').remove()}if(id==='concert'&&q.get('cine')==null)concertCineStop();
+for(let i=0;i<(id==='concert'?3:90);i++)stepFrame(1/30);
+if(id==='concert'){if(q.get('cine')!=null){CON.cineT=0;CON.cine=true;const n=Math.round(+q.get('cine')*30);for(let i=0;i<n;i++)stepFrame(1/30)}else concertCineStop()}
+if(id==='cinema'&&q.get('auto')!=='0')autoScreening();
+if(q.get('open')!=null&&id==='main'){openCard(main.hist[+q.get('open')],HIST[+q.get('open')]);for(let i=0;i<70;i++)stepFrame(1/30);detail.spin=0;stepFrame(0)}
+if(q.get('frame')!=null&&id==='concert'){openFrame(+q.get('frame'))}
+}}
+{const q=new URLSearchParams(location.search);if(q.get('debug')==='1'&&q.get('intro')!=null){const rm=$('boot');if(rm)rm.remove();introStart({paused:true}).then(()=>introSeek(+q.get('intro')))}}
+</script>
+</body>
+</html>
